@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 620" fill="none">
+<defs>
+ <linearGradient id="bg" x1="90" y1="60" x2="670" y2="560" gradientUnits="userSpaceOnUse"><stop stop-color="#F7F3E8"/><stop offset="1" stop-color="#DCEBDD"/></linearGradient>
+ <linearGradient id="cover" x1="180" y1="250" x2="600" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#24765A"/><stop offset="1" stop-color="#0E4939"/></linearGradient>
+ <linearGradient id="page" x1="250" y1="230" x2="520" y2="475" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFDF5"/><stop offset="1" stop-color="#E8E0CE"/></linearGradient>
+ <filter id="shadow" x="90" y="130" width="590" height="470" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<ellipse cx="386" cy="512" rx="245" ry="48" fill="#315E49" opacity=".18" filter="url(#shadow)"/>
+<circle cx="570" cy="154" r="54" fill="#E6C77E" opacity=".34"/>
+<circle cx="162" cy="220" r="28" fill="#8FB49A" opacity=".28"/>
+<path d="M142 430c65-48 134-64 214-39 91-29 167-10 254 44l-17 64c-86-47-159-57-238-27-77-30-144-17-199 22l-14-64Z" fill="#0F4D3C"/>
+<path d="M166 260c82-50 143-53 211-17v214c-68-36-137-32-211 15V260Z" fill="url(#cover)" stroke="#0A3D30" stroke-width="8"/>
+<path d="M377 243c71-37 133-31 216 18v212c-77-47-147-51-216-16V243Z" fill="url(#cover)" stroke="#0A3D30" stroke-width="8"/>
+<path d="M180 246c69-38 128-37 188-4v194c-65-29-124-28-188 10V246Z" fill="url(#page)" stroke="#D9CFB9" stroke-width="5"/>
+<path d="M390 242c62-33 121-34 189 4v200c-63-38-123-39-189-10V242Z" fill="url(#page)" stroke="#D9CFB9" stroke-width="5"/>
+<path d="M378 242v215" stroke="#C8B994" stroke-width="8" stroke-linecap="round"/>
+<path d="M207 286c43-18 85-18 127-2M207 316c43-18 85-18 127-2M207 346c43-18 85-18 127-2M420 284c42-16 83-15 127 4M420 315c42-16 83-15 127 4M420 346c42-16 83-15 127 4" stroke="#B6A887" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+<text x="271" y="405" fill="#176B52" font-size="34" font-family="Georgia,serif">النَّحْوُ</text>
+<text x="443" y="405" fill="#176B52" font-size="34" font-family="Georgia,serif">الصَّرْفُ</text>
+<path d="m132 150 14 28 31 4-23 21 6 31-28-15-27 15 5-31-23-21 32-4 13-28Z" fill="#D5AC5F" opacity=".85"/>
+<path d="m612 340 9 18 20 3-15 14 4 20-18-10-18 10 4-20-15-14 20-3 9-18Z" fill="#D5AC5F" opacity=".75"/>
+</svg>

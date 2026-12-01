@@ -370,3 +370,30 @@ Pola mojibake umum dapat dipulihkan jika byte UTF-8 aslinya masih terwakili dala
 2. Tunggu deployment Vercel selesai.
 3. Jalankan SQL perbaikan massal di Supabase satu kali.
 4. Buka beberapa halaman materi dan kuis untuk memastikan tulisan Arab, harakat, serta arah RTL tampil benar.
+
+
+## Fitur interaktif visual, audio, dan 3D
+
+Paket ini juga menambahkan pengalaman interaktif untuk Nahwu Sharaf Academy tanpa menambah library 3D eksternal.
+
+### Yang ditambahkan
+- Ilustrasi SVG original untuk halaman utama, Nahwu, Sharaf, kosakata, dan pencapaian kuis di `public/illustrations/`.
+- Visual buku 3D di hero homepage dengan efek tilt mengikuti pointer mouse.
+- Kartu materi dengan ilustrasi berbeda dan hover 3D ringan.
+- Tombol pengaturan efek suara di header. Efek suara default nonaktif dan pilihan pengguna disimpan di browser.
+- Efek suara pilihan jawaban dan penyelesaian kuis dibuat secara lokal dengan Web Audio API.
+- Tombol "Dengarkan" pada contoh Arab dan pertanyaan Arab menggunakan suara text-to-speech yang tersedia di perangkat/browser.
+- Animasi menghormati pengaturan `prefers-reduced-motion`.
+
+### Catatan audio pelafalan
+Tombol "Dengarkan" menggunakan fitur speech synthesis perangkat dengan locale `ar-SA`. Kualitas dan ketersediaan suara Arab bergantung pada browser, sistem operasi, dan voice pack yang terpasang. Untuk pelafalan pembelajaran yang harus akurat, gunakan rekaman audio native yang sudah ditinjau pengajar; text-to-speech perangkat tidak dijadikan satu-satunya sumber penilaian pelafalan.
+
+### Cara memasang
+1. Ekstrak ZIP.
+2. Salin isi folder proyek ke repository lokal yang sudah digunakan untuk website.
+3. Replace file dengan nama sama, tambahkan file baru, dan jangan menimpa `.env.local` atau `.git`.
+4. Commit dan push ke branch `main` di GitHub.
+5. Periksa deployment otomatis di Vercel.
+6. Uji tombol suara, tombol Dengarkan, hero 3D, kartu materi, dan hasil kuis di desktop serta ponsel.
+
+Tidak ada dependency baru yang perlu ditambahkan ke `package.json`. Efek 3D menggunakan CSS perspective/transform, sedangkan audio UI menggunakan Web Audio API bawaan browser.

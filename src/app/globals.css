@@ -75,3 +75,176 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(23,107,82,.35); 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+
+
+/* Interactive learning visuals */
+.sound-toggle,
+.speak-arabic-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #dce5dc;
+  border-radius: 999px;
+  background: rgba(255,255,255,.88);
+  color: #176b52;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.sound-toggle:hover,
+.speak-arabic-button:hover {
+  transform: translateY(-1px);
+  border-color: #a9c7b0;
+  background: #f0f7f0;
+}
+.sound-toggle[aria-pressed="true"] {
+  border-color: #b8d5bd;
+  background: #eaf4eb;
+}
+.speak-arabic-button {
+  flex: 0 0 auto;
+  background: #f3f7f1;
+}
+.arabic-example {
+  border: 1px solid #e4ebe1;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #f7faf5, #fffdf7);
+  padding: 14px 18px;
+}
+.arabic-example .arabic {
+  flex: 1 1 220px;
+}
+
+.hero-3d-stage {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 390px;
+  place-items: center;
+  perspective: 1200px;
+}
+.hero-3d-glow {
+  position: absolute;
+  inset: 12% 10%;
+  z-index: -2;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(183, 211, 185, .72), rgba(229, 222, 194, .22) 58%, transparent 74%);
+  filter: blur(16px);
+}
+.hero-3d-card {
+  position: relative;
+  width: min(100%, 590px);
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  transition: transform .22s ease-out;
+  will-change: transform;
+}
+.hero-book-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 30px 28px rgba(24, 53, 45, .18));
+  transform: translateZ(25px);
+}
+.hero-3d-letter {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(237,245,234,.82));
+  box-shadow: 0 18px 38px rgba(24,53,45,.14), inset 0 1px 0 white;
+  color: #176b52;
+  font-family: "Noto Naskh Arabic", "Amiri", serif;
+  font-size: 30px;
+  font-weight: 800;
+  transform: translateZ(85px);
+  animation: letter-float 5s ease-in-out infinite;
+}
+.hero-3d-letter-one { top: 12%; left: 5%; }
+.hero-3d-letter-two { right: 7%; bottom: 14%; animation-delay: -2.2s; }
+.hero-3d-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255,255,255,.82);
+  border-radius: 999px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 12px 28px rgba(24,53,45,.12);
+  padding: 10px 14px;
+  color: #345b49;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .02em;
+  transform: translateZ(65px);
+  backdrop-filter: blur(10px);
+}
+.hero-3d-chip-top { top: 9%; right: 8%; }
+.hero-3d-chip-bottom { bottom: 7%; left: 8%; }
+.hero-chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2b9467;
+  box-shadow: 0 0 0 4px rgba(43,148,103,.12);
+}
+.hero-chip-icon { color: #b8893f; font-size: 15px; }
+.hero-3d-orbit {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(105,151,117,.22);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: rotate(-18deg);
+}
+.hero-3d-orbit-one { width: 88%; height: 48%; }
+.hero-3d-orbit-two { width: 72%; height: 72%; transform: rotate(52deg); border-style: dashed; opacity: .55; }
+
+.lesson-card {
+  transform-style: preserve-3d;
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+.lesson-card:hover {
+  transform: perspective(950px) rotateX(1.2deg) rotateY(-1.2deg) translateY(-4px);
+}
+.lesson-card-art {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 8.5;
+  background: #edf4ec;
+}
+.lesson-card-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lesson-card:hover .lesson-card-art img {
+  transform: scale(1.045);
+}
+
+@keyframes letter-float {
+  0%, 100% { transform: translate3d(0, 0, 85px) rotate(-5deg); }
+  50% { transform: translate3d(0, -12px, 85px) rotate(4deg); }
+}
+
+@media (max-width: 767px) {
+  .hero-3d-stage { min-height: 280px; margin-inline: -8px; }
+  .hero-3d-letter { width: 58px; height: 58px; border-radius: 18px; font-size: 23px; }
+  .hero-3d-chip { padding: 8px 10px; font-size: 10px; }
+  .hero-3d-chip-top { right: 3%; }
+  .hero-3d-chip-bottom { left: 3%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-3d-card { transform: none !important; transition: none !important; }
+  .hero-3d-letter { animation: none !important; }
+  .lesson-card-art img { transition: none !important; }
+  .lesson-card:hover { transform: none; }
+}

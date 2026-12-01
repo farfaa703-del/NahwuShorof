@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { InteractionProvider } from "@/components/interaction-provider";
 
 export const metadata: Metadata = {
   title: {
@@ -15,9 +16,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="id">
       <body>
-        <Header />
-        <main className="min-h-[72vh]">{children}</main>
-        <Footer />
+        <InteractionProvider>
+          <Header />
+          <main className="min-h-[72vh]">{children}</main>
+          <Footer />
+        </InteractionProvider>
       </body>
     </html>
   );

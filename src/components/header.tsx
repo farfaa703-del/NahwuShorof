@@ -3,6 +3,7 @@ import { BookOpen, GraduationCap, LayoutDashboard, LogIn, LogOut } from "lucide-
 import { createClient } from "@/lib/supabase/server";
 import type { User } from "@supabase/supabase-js";
 import { logout } from "@/app/auth/actions";
+import { SoundToggle } from "@/components/sound-toggle";
 
 export async function Header() {
   let user: User | null = null;
@@ -32,6 +33,7 @@ export async function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <SoundToggle />
           {user ? (
             <>
               <Link href="/dashboard" className="btn-secondary !px-3 !py-2 text-sm"><LayoutDashboard size={16} /> Dashboard</Link>

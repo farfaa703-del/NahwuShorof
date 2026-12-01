@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+<defs><linearGradient id="v" x1="45" y1="10" x2="600" y2="350"><stop stop-color="#EAF1F8"/><stop offset="1" stop-color="#D7E4F0"/></linearGradient></defs>
+<rect width="640" height="360" rx="28" fill="url(#v)"/><circle cx="520" cy="78" r="42" fill="#fff" opacity=".5"/>
+<rect x="90" y="68" width="460" height="220" rx="28" fill="#fff" stroke="#D0DFEC" stroke-width="4"/><path d="m190 288-30 35 4-44" fill="#fff" stroke="#D0DFEC" stroke-width="4" stroke-linejoin="round"/>
+<text x="320" y="164" fill="#315B83" text-anchor="middle" font-size="58" font-family="Georgia,serif">كَلِمَةٌ</text>
+<path d="M205 205h230" stroke="#AFC4D8" stroke-width="7" stroke-linecap="round"/><path d="M250 232h140" stroke="#D2DFEA" stroke-width="7" stroke-linecap="round"/>
+<circle cx="125" cy="70" r="12" fill="#D2A85C"/><circle cx="522" cy="292" r="14" fill="#6F9CC2"/>
+</svg>

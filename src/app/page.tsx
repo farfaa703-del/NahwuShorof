@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, BookOpenCheck, Brain, Languages, Sparkles, GraduationCap, Layers3, Trophy } from "lucide-react";
+import { ArrowRight, BookOpenCheck, Brain, Languages, Sparkles, GraduationCap, Layers3 } from "lucide-react";
 import { getPublishedLessons } from "@/lib/data";
 import { LessonCard } from "@/components/lesson-card";
+import { Hero3DVisual } from "@/components/hero-3d-visual";
 
 export default async function HomePage() {
   const lessons = await getPublishedLessons();
@@ -36,35 +37,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="relative">
-            <div className="surface relative overflow-hidden bg-gradient-to-br from-[#edf5eb] via-[#f7f8f1] to-[#f5eddf] p-7 sm:p-10">
-              <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full border-[28px] border-white/45" />
-              <div className="relative">
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-white/80 px-3 py-1.5 text-[10px] font-extrabold tracking-[.18em] text-forest">BELAJAR BAHASA ARAB</span>
-                  <Sparkles className="text-[#a17b3e]" size={20} />
-                </div>
-                <div dir="rtl" lang="ar" className="arabic mt-10 text-center text-5xl font-bold text-ink sm:text-6xl">النَّحْوُ وَالصَّرْفُ</div>
-                <p className="mt-4 text-center text-sm leading-6 text-[#6b7a70]">Memahami susunan kalimat dan perubahan bentuk kata.</p>
-                <div className="mt-9 grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-sm">
-                    <p className="text-[10px] font-extrabold tracking-widest text-forest">ILMU NAHWU</p>
-                    <p dir="rtl" lang="ar" className="arabic mt-2 text-2xl font-bold text-ink">النَّحْوُ</p>
-                    <p className="mt-1 text-xs text-[#68766e]">Struktur kalimat</p>
-                  </div>
-                  <div className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-sm">
-                    <p className="text-[10px] font-extrabold tracking-widest text-[#a17b3e]">ILMU SHARAF</p>
-                    <p dir="rtl" lang="ar" className="arabic mt-2 text-2xl font-bold text-ink">الصَّرْفُ</p>
-                    <p className="mt-1 text-xs text-[#68766e]">Perubahan kata</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="absolute -bottom-5 -left-4 hidden rounded-2xl border border-[#e5eadf] bg-white px-4 py-3 shadow-lg sm:flex sm:items-center sm:gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#edf4ec] text-forest"><Trophy size={19}/></span>
-              <span><strong className="block text-sm text-ink">Belajar, latihan, berkembang</strong><span className="text-xs text-[#78857d]">Pantau progres belajarmu</span></span>
-            </div>
-          </div>
+          <Hero3DVisual />
         </div>
       </section>
 

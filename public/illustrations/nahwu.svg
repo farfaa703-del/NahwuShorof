@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+<defs><linearGradient id="n" x1="70" y1="20" x2="560" y2="340"><stop stop-color="#E5F2E5"/><stop offset="1" stop-color="#BFD8C4"/></linearGradient><filter id="s" x="60" y="20" width="520" height="330"><feGaussianBlur stdDeviation="12"/></filter></defs>
+<rect width="640" height="360" rx="28" fill="url(#n)"/><circle cx="520" cy="70" r="42" fill="#fff" opacity=".45"/><ellipse cx="324" cy="302" rx="210" ry="20" fill="#315E49" opacity=".18" filter="url(#s)"/>
+<path d="M320 95v50M170 215v-45h300v45" stroke="#438264" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="230" y="45" width="180" height="80" rx="22" fill="#176B52"/><text x="320" y="99" fill="#fff" text-anchor="middle" font-size="34" font-family="Georgia,serif">جُمْلَةٌ</text>
+<rect x="82" y="210" width="176" height="86" rx="20" fill="#fff" stroke="#C8DDCA" stroke-width="3"/><text x="170" y="264" fill="#176B52" text-anchor="middle" font-size="34" font-family="Georgia,serif">مُبْتَدَأٌ</text>
+<rect x="382" y="210" width="176" height="86" rx="20" fill="#fff" stroke="#C8DDCA" stroke-width="3"/><text x="470" y="264" fill="#176B52" text-anchor="middle" font-size="34" font-family="Georgia,serif">خَبَرٌ</text>
+<circle cx="90" cy="75" r="9" fill="#D4AC62"/><circle cx="555" cy="270" r="10" fill="#D4AC62"/>
+</svg>

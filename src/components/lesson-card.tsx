@@ -1,11 +1,31 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import type { Lesson } from "@/lib/types";
 
 export function LessonCard({ lesson }: { lesson: Lesson }) {
   const isNahwu = lesson.subject === "nahwu";
+  const illustration = lesson.slug.includes("dhamir") || lesson.slug.includes("kalimah")
+    ? "/illustrations/vocabulary.svg"
+    : lesson.slug.includes("wazan") || lesson.slug.includes("tashrif")
+    ? "/illustrations/sharaf.svg"
+    : isNahwu
+    ? "/illustrations/nahwu.svg"
+    : "/illustrations/sharaf.svg";
+
   return (
-    <article className="surface group flex h-full flex-col p-5 transition hover:-translate-y-1 hover:shadow-soft">
+    <article className="surface lesson-card group flex h-full flex-col overflow-hidden transition hover:-translate-y-1 hover:shadow-soft">
+      <div className="lesson-card-art">
+        <Image
+          src={illustration}
+          alt=""
+          width={640}
+          height={360}
+          unoptimized
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+        />
+      </div>
+      <div className="flex flex-1 flex-col p-5">
       <div className="mb-4 flex items-center justify-between">
         <span className={`rounded-full px-3 py-1 text-xs font-bold ${isNahwu ? "bg-[#e8f1e8] text-forest" : "bg-[#f5eddd] text-[#906b2f]"}`}>
           {isNahwu ? "NAHWU" : "SHARAF"}
@@ -19,6 +39,7 @@ export function LessonCard({ lesson }: { lesson: Lesson }) {
         <Link href={`/materi/${lesson.slug}`} className="inline-flex items-center gap-1 text-sm font-bold text-forest group-hover:gap-2">
           Pelajari <ArrowUpRight size={16} />
         </Link>
+      </div>
       </div>
     </article>
   );

@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Image from "next/image";
 import {
   ArrowLeft,
   ArrowRight,
@@ -9,13 +10,14 @@ import {
   CircleHelp,
   LoaderCircle,
   RotateCcw,
-  Trophy,
   XCircle,
 } from "lucide-react";
 
 import type { QuizQuestion } from "@/lib/types";
 import { containsArabic, repairMojibake } from "@/lib/text";
 import { saveQuizAttempt } from "@/app/kuis/actions";
+import { useInteractions } from "@/components/interaction-provider";
+import { SpeakArabicButton } from "@/components/speak-arabic-button";
 
 export function QuizForm({
   quizId,
@@ -32,6 +34,7 @@ export function QuizForm({
   } | null>(null);
   const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
+  const { playSound } = useInteractions();
 
   const question = questions[current];
   const total = questions.length;
@@ -41,6 +44,7 @@ export function QuizForm({
   ).length;
 
   function choose(optionIndex: number) {
+    playSound("select");
     setAnswers((previous) => {
       const next = [...previous];
       next[current] = optionIndex;
@@ -54,6 +58,7 @@ export function QuizForm({
     setError("");
 
     if (Array.from({ length: total }, (_, index) => answers[index]).some((answer) => answer === undefined)) {
+      playSound("error");
       setError(
         "Masih ada soal yang belum dijawab. Periksa kembali jawabanmu, ya!"
       );
@@ -67,12 +72,14 @@ export function QuizForm({
         if (!response.ok) {
           setError(response.error);
         } else {
+          playSound(response.score === response.total ? "perfect" : "complete");
           setResult({
             score: response.score,
             total: response.total,
           });
         }
       } catch {
+        playSound("error");
         setError(
           "Terjadi kesalahan saat mengirim jawaban. Silakan coba lagi."
         );
@@ -107,7 +114,14 @@ export function QuizForm({
           <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#fff5d9] px-4 py-2 text-sm font-extrabold text-[#956b13]">
             ⭐ {percentage >= 80 ? "Bintang 3 — Hebat!" : percentage >= 60 ? "Bintang 2 — Bagus!" : "Bintang 1 — Terus berlatih!"}
           </div>
-          <Trophy className="mx-auto text-forest" size={48} />
+          <Image
+            src="/illustrations/achievement.svg"
+            alt="Ilustrasi piala pencapaian kuis"
+            width={320}
+            height={180}
+            unoptimized
+            className="mx-auto w-full max-w-[260px]"
+          />
 
           <p className="mt-4 text-sm font-bold uppercase tracking-widest text-forest">
             Latihan selesai!
@@ -234,9 +248,14 @@ export function QuizForm({
           </span>
         </div>
 
-        <h2 dir="auto" className="text-lg font-bold leading-8 text-ink sm:text-xl">
-          {repairMojibake(question.question)}
-        </h2>
+        <div className="flex items-start justify-between gap-3">
+          <h2 dir="auto" className="text-lg font-bold leading-8 text-ink sm:text-xl">
+            {repairMojibake(question.question)}
+          </h2>
+          {containsArabic(question.question) && (
+            <SpeakArabicButton text={repairMojibake(question.question)} />
+          )}
+        </div>
 
         <div className="mt-6 space-y-3">
           {question.options.map((option, index) => {

@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getLessonBySlug } from "@/lib/data";
 import { ArabicText } from "@/components/arabic-text";
 import { repairMojibake } from "@/lib/text";
+import { SpeakArabicButton } from "@/components/speak-arabic-button";
 
 export default async function LessonPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -26,7 +27,12 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         {(lesson.content ?? []).map((block, index) => (
           <section key={index} className="mb-8 last:mb-0">
             {block.heading && <h2 className="mb-3 text-xl font-extrabold text-ink">{repairMojibake(block.heading)}</h2>}
-            {block.arabic && <ArabicText className="my-5 text-3xl text-ink">{block.arabic}</ArabicText>}
+            {block.arabic && (
+              <div className="arabic-example my-5 flex flex-wrap items-center justify-between gap-3">
+                <ArabicText className="text-3xl text-ink">{block.arabic}</ArabicText>
+                <SpeakArabicButton text={repairMojibake(block.arabic)} />
+              </div>
+            )}
             <p dir="auto">{repairMojibake(block.body)}</p>
             {block.translation && <p className="mt-2 text-sm italic">{repairMojibake(block.translation)}</p>}
           </section>
