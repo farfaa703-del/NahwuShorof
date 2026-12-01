@@ -26,7 +26,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
           <section key={index} className="mb-8 last:mb-0">
             {block.heading && <h2 className="mb-3 text-xl font-extrabold text-ink">{block.heading}</h2>}
             {block.arabic && <ArabicText className="my-5 text-3xl text-ink">{block.arabic}</ArabicText>}
-            <p>{block.body}</p>
+            <p dir="auto">{block.body}</p>
             {block.translation && <p className="mt-2 text-sm italic">{block.translation}</p>}
           </section>
         ))}

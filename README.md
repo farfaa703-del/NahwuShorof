@@ -39,6 +39,7 @@ Salin `.env.example` menjadi `.env.local`, lalu isi:
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
 Jangan memasukkan `service_role` key ke variabel `NEXT_PUBLIC_*` atau ke source code frontend.
@@ -50,6 +51,7 @@ Jangan memasukkan `service_role` key ke variabel `NEXT_PUBLIC_*` atau ke source 
 3. Buka file `supabase/schema.sql`.
 4. Jalankan seluruh SQL.
 5. Periksa tabel `profiles`, `lessons`, `quizzes`, dan `quiz_attempts`.
+6. Setelah itu jalankan juga `supabase/seed-content.sql` untuk memperbarui contoh Sharaf dan menambahkan materi serta kuis tambahan. File ini aman dijalankan ulang untuk materi/kuis dengan slug dan judul yang sama.
 
 File SQL membuat tabel, trigger profil otomatis, policy RLS, empat materi contoh, dan dua kuis contoh.
 
@@ -96,8 +98,13 @@ Registrasi publik selalu membuat role `student`. Jangan memberi akses admin mela
 3. Tambahkan environment variables:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `NEXT_PUBLIC_SITE_URL` = `https://nahwu-shorof.vercel.app`
 4. Deploy.
-5. Di Supabase Authentication → URL Configuration, masukkan URL produksi Vercel ke Site URL dan tambahkan URL callback/redirect yang sesuai.
+5. Di Supabase Authentication → URL Configuration:
+   - Site URL: `https://nahwu-shorof.vercel.app`
+   - Redirect URLs: tambahkan `https://nahwu-shorof.vercel.app/auth/callback` dan `http://localhost:3000/auth/callback` untuk pengujian lokal.
+6. Pastikan variabel `NEXT_PUBLIC_SITE_URL` di Vercel berisi `https://nahwu-shorof.vercel.app`, lalu lakukan Redeploy.
+7. Jika Confirm email diaktifkan pada Supabase Authentication → Providers → Email, pengguna harus membuka email konfirmasi sebelum login. Jika ingin login langsung tanpa konfirmasi email, pengaturan Confirm email dapat dimatikan di Supabase (sesuaikan kebijakan keamanan aplikasi).
 
 ## Struktur penting
 

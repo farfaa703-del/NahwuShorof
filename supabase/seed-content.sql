@@ -1,0 +1,115 @@
+-- Jalankan file ini di Supabase > SQL Editor setelah schema.sql.
+-- Memperbarui contoh Sharaf dan menambahkan variasi materi Nahwu/Sharaf.
+-- Semua teks Arab ditulis langsung dalam UTF-8.
+
+update public.lessons
+set content = '[
+ {"heading":"Pengertian Wazan","body":"Wazan adalah pola atau ukuran yang digunakan untuk membandingkan susunan huruf suatu kata. Pola dasar yang sering dipakai sebagai contoh adalah فَعَلَ.","arabic":"فَعَلَ"},
+ {"heading":"Pengertian Mauzun","body":"Mauzun adalah kata yang dicocokkan dengan pola wazan. Huruf ف pada wazan mewakili huruf pertama kata, ع mewakili huruf kedua, dan ل mewakili huruf ketiga.","arabic":"الْوَزْنُ: فَعَلَ  |  الْمَوْزُونُ: كَتَبَ"},
+ {"heading":"Contoh mencocokkan","body":"Kata كَتَبَ mengikuti pola فَعَلَ: ك (huruf pertama) sesuai ف, ت (huruf kedua) sesuai ع, dan ب (huruf ketiga) sesuai ل. Contoh lain yang mengikuti pola فَعَلَ ialah نَصَرَ dan فَتَحَ.","arabic":"فَعَلَ ← كَتَبَ ، نَصَرَ ، فَتَحَ"},
+ {"heading":"Pola lain","body":"Tidak semua fi''il mengikuti harakat pola yang sama. Contoh pola فَعِلَ dapat dicocokkan dengan عَلِمَ, sedangkan فَعُلَ dapat dicocokkan dengan حَسُنَ.","arabic":"فَعِلَ ← عَلِمَ   |   فَعُلَ ← حَسُنَ"}
+]'::jsonb,
+summary = 'Memahami pola wazan dan cara mencocokkan mauzun dengan contoh berharakat.',
+published = true
+where slug = 'wazan-dan-mauzun';
+
+update public.lessons
+set content = '[
+ {"heading":"Fi''il Madhi","body":"Fi''il madhi menunjukkan pekerjaan yang telah terjadi. Contoh dari akar ك ت ب adalah كَتَبَ yang berarti telah menulis.","arabic":"كَتَبَ"},
+ {"heading":"Fi''il Mudhari''","body":"Fi''il mudhari'' menunjukkan pekerjaan yang sedang atau akan terjadi. Contohnya يَكْتُبُ yang berarti sedang atau akan menulis.","arabic":"يَكْتُبُ"},
+ {"heading":"Fi''il Amr","body":"Fi''il amr digunakan untuk menyatakan perintah. Contohnya اُكْتُبْ yang berarti tulislah.","arabic":"اُكْتُبْ"},
+ {"heading":"Rangkaian contoh","body":"Ketiga bentuk berikut berasal dari akar kata yang sama, yaitu ك ت ب. Perubahan bentuknya berkaitan dengan waktu atau fungsi kata kerja.","arabic":"كَتَبَ  —  يَكْتُبُ  —  اُكْتُبْ","translation":"Telah menulis — sedang/akan menulis — tulislah"}
+]'::jsonb,
+summary = 'Membedakan fi''il madhi, mudhari'', dan amr melalui satu contoh kata yang sama.',
+published = true
+where slug = 'fiil-madhi-mudhari-amr';
+
+-- Pastikan contoh Arab pada kuis Sharaf awal tersimpan sebagai UTF-8 yang benar.
+update public.quizzes q
+set questions = '[
+ {"question":"Manakah yang merupakan contoh wazan?","options":["فَعَلَ","كَتَبَ","نَصَرَ","مَكْتُوبٌ"],"answer":0,"explanation":"فَعَلَ adalah pola atau wazan; kata yang dicocokkan dengannya disebut mauzun."},
+ {"question":"Kata yang dicocokkan dengan wazan disebut ...","options":["مَوْزُونٌ","مُبْتَدَأٌ","خَبَرٌ","مَجْرُورٌ"],"answer":0,"explanation":"Mauzun adalah kata yang ditimbang atau dicocokkan dengan pola wazan."},
+ {"question":"Kata كَتَبَ mengikuti pola ...","options":["فَعِلَ","فَعَلَ","فَعُلَ","فَاعِلٌ"],"answer":1,"explanation":"كَتَبَ tersusun dengan pola فَعَلَ: ك sesuai ف, ت sesuai ع, dan ب sesuai ل."},
+ {"question":"Manakah contoh fi''il mudhari'' dari كَتَبَ?","options":["كَتَبَ","اُكْتُبْ","يَكْتُبُ","كَاتِبٌ"],"answer":2,"explanation":"يَكْتُبُ adalah fi''il mudhari'', sedangkan كَتَبَ adalah madhi dan اُكْتُبْ adalah amr."}
+]'::jsonb
+from public.lessons l
+where q.lesson_id=l.id and l.slug='wazan-dan-mauzun' and q.title='Kuis Dasar Sharaf';
+
+insert into public.lessons
+(slug,title,subject,level,summary,content,published,order_no)
+values
+('tanda-tanda-isim','Tanda-Tanda Isim','nahwu','Dasar','Mengenali isim melalui beberapa tanda yang umum dipelajari.',
+'[
+ {"heading":"Apa itu isim?","body":"Isim adalah kata yang menunjukkan makna dan tidak terikat dengan waktu. Contohnya nama orang, benda, dan tempat.","arabic":"مُحَمَّدٌ ، كِتَابٌ ، مَسْجِدٌ"},
+ {"heading":"Tanwin","body":"Salah satu tanda isim adalah menerima tanwin, seperti كِتَابٌ. Namun, tidak semua isim menerima tanwin." ,"arabic":"كِتَابٌ"},
+ {"heading":"Alif lam","body":"Isim dapat diawali ال, seperti الْكِتَابُ. Penambahan ال membuat kata menjadi ma''rifah dalam contoh ini.","arabic":"الْكِتَابُ"},
+ {"heading":"Huruf jar","body":"Isim dapat berada setelah huruf jar dan menjadi majrur, misalnya فِي الْفَصْلِ.","arabic":"فِي الْفَصْلِ","translation":"Di dalam kelas"}
+]'::jsonb,true,3),
+('jumlah-fiiyah','Jumlah Fi''liyah','nahwu','Dasar','Memahami kalimat yang diawali fi''il dan unsur pelakunya.',
+'[
+ {"heading":"Pengertian","body":"Jumlah fi''liyah adalah susunan kalimat yang diawali fi''il (kata kerja). Dalam pola sederhana, kalimat ini dapat terdiri dari fi''il dan fa''il.","arabic":"كَتَبَ الطَّالِبُ"},
+ {"heading":"Fi''il","body":"Fi''il adalah kata kerja yang menunjukkan pekerjaan atau peristiwa. Pada contoh كَتَبَ الطَّالِبُ, kata كَتَبَ adalah fi''il madhi.","arabic":"كَتَبَ"},
+ {"heading":"Fa''il","body":"Fa''il adalah pelaku pekerjaan. Pada contoh tersebut, الطَّالِبُ adalah fa''il dan berkedudukan marfu''.","arabic":"الطَّالِبُ"},
+ {"heading":"Contoh dan arti","body":"Perhatikan susunan fi''il kemudian fa''il berikut.","arabic":"ذَهَبَ مُحَمَّدٌ","translation":"Muhammad telah pergi."}
+]'::jsonb,true,4),
+('irab-dasar','I''rab Dasar: Rafa'', Nashab, dan Jar','nahwu','Menengah','Mengenal perubahan harakat akhir kata dalam susunan kalimat sederhana.',
+'[
+ {"heading":"Pengertian I''rab","body":"I''rab adalah perubahan keadaan akhir kata karena perbedaan amil yang memengaruhinya. Pada pengantar ini, perhatikan tanda yang umum pada isim."},
+ {"heading":"Rafa''","body":"Salah satu tanda asli rafa'' adalah dhammah. Contoh: جَاءَ الطَّالِبُ (siswa telah datang).","arabic":"الطَّالِبُ"},
+ {"heading":"Nashab","body":"Salah satu tanda asli nashab adalah fathah. Contoh: رَأَيْتُ الطَّالِبَ (saya melihat siswa).","arabic":"الطَّالِبَ"},
+ {"heading":"Jar","body":"Salah satu tanda asli jar adalah kasrah. Contoh: مَرَرْتُ بِالطَّالِبِ (saya melewati siswa).","arabic":"الطَّالِبِ"},
+ {"heading":"Catatan","body":"Contoh di atas menunjukkan tanda asli pada isim mufrad. Terdapat bentuk lain yang memiliki tanda i''rab berbeda."}
+]'::jsonb,true,5),
+('tashrif-fiil-tsulatsi','Tashrif Fi''il Tsulatsi Mujarrad','sharaf','Menengah','Mengenal perubahan bentuk fi''il tsulatsi mujarrad secara pengantar.',
+'[
+ {"heading":"Pengertian","body":"Fi''il tsulatsi mujarrad adalah fi''il yang huruf asalnya berjumlah tiga dan tidak mendapat tambahan huruf pada bentuk dasarnya."},
+ {"heading":"Contoh akar kata","body":"Kata نَصَرَ memiliki tiga huruf asal, yaitu ن، ص، ر. Bentuk madhi dan mudhari''-nya dapat dipelajari berpasangan.","arabic":"نَصَرَ — يَنْصُرُ"},
+ {"heading":"Contoh tashrif","body":"Contoh bentuk yang berkaitan dari akar ن ص ر: madhi نَصَرَ, mudhari'' يَنْصُرُ, dan amr اُنْصُرْ.","arabic":"نَصَرَ — يَنْصُرُ — اُنْصُرْ"},
+ {"heading":"Catatan","body":"Pola mudhari'' dan bentuk turunan perlu dipelajari bersama kamus atau tabel tashrif karena tidak semua akar kata mengikuti satu pola yang sama."}
+]'::jsonb,true,3),
+('isim-fail-maful','Isim Fa''il dan Isim Maf''ul','sharaf','Menengah','Mengenali kata benda pelaku dan kata benda yang dikenai pekerjaan.',
+'[
+ {"heading":"Isim Fa''il","body":"Isim fa''il menunjukkan orang atau sesuatu yang melakukan pekerjaan. Pada contoh dasar dari كَتَبَ, bentuk isim fa''il adalah كَاتِبٌ.","arabic":"كَاتِبٌ","translation":"Penulis / orang yang menulis"},
+ {"heading":"Isim Maf''ul","body":"Isim maf''ul menunjukkan orang atau sesuatu yang dikenai pekerjaan. Pada contoh dasar dari كَتَبَ, bentuk isim maf''ul adalah مَكْتُوبٌ.","arabic":"مَكْتُوبٌ","translation":"Yang ditulis"},
+ {"heading":"Membandingkan","body":"Perhatikan perbedaan makna kedua bentuk berikut.","arabic":"كَاتِبٌ  —  مَكْتُوبٌ","translation":"Pelaku — yang dikenai pekerjaan"},
+ {"heading":"Contoh kalimat","body":"كَاتِبٌ dapat digunakan untuk menyebut penulis, sedangkan مَكْتُوبٌ untuk menyebut sesuatu yang tertulis."}
+]'::jsonb,true,4)
+on conflict (slug) do update set
+ title=excluded.title, subject=excluded.subject, level=excluded.level,
+ summary=excluded.summary, content=excluded.content,
+ published=true, order_no=excluded.order_no, updated_at=now();
+
+-- Tambahkan kuis contoh hanya jika materi terkait belum memiliki kuis.
+insert into public.quizzes (lesson_id,title,questions,published)
+select l.id, v.title, v.questions::jsonb, true
+from (values
+ ('tanda-tanda-isim','Tantangan Tanda Isim','[
+  {"question":"Kata الْكِتَابُ diawali dengan tanda apa?","options":["Tanwin","Alif lam","Huruf jar","Fi''il"],"answer":1,"explanation":"Kata tersebut diawali ال yang menjadi salah satu tanda isim."},
+  {"question":"Pada frasa فِي الْفَصْلِ, kata setelah فِي adalah ...","options":["Fi''il","Huruf","Isim","Jumlah fi''liyah"],"answer":2,"explanation":"الْفَصْلِ adalah isim yang berada setelah huruf jar."},
+  {"question":"Manakah contoh kata yang menerima tanwin?","options":["كِتَابٌ","فِي","مِنْ","يَكْتُبُ"],"answer":0,"explanation":"كِتَابٌ merupakan isim yang tampak menerima tanwin."}
+ ]'),
+ ('jumlah-fiiyah','Kuis Jumlah Fi''liyah','[
+  {"question":"Jumlah fi''liyah adalah kalimat yang diawali dengan ...","options":["Isim","Fi''il","Huruf jar","Khabar"],"answer":1,"explanation":"Ciri dasar jumlah fi''liyah ialah diawali fi''il."},
+  {"question":"Pada كَتَبَ الطَّالِبُ, kata كَتَبَ berfungsi sebagai ...","options":["Fa''il","Mubtada","Fi''il","Khabar"],"answer":2,"explanation":"كَتَبَ adalah kata kerja atau fi''il madhi."},
+  {"question":"Pada كَتَبَ الطَّالِبُ, siapa fa''il-nya?","options":["كَتَبَ","الطَّالِبُ","الْكِتَابُ","فِي"],"answer":1,"explanation":"الطَّالِبُ adalah pelaku pekerjaan sehingga menjadi fa''il."}
+ ]'),
+ ('irab-dasar','Kuis I''rab Dasar','[
+  {"question":"Tanda asli rafa'' pada isim mufrad adalah ...","options":["Fathah","Kasrah","Dhammah","Sukun"],"answer":2,"explanation":"Tanda asli rafa'' pada isim mufrad adalah dhammah."},
+  {"question":"Bentuk الطَّالِبَ pada رَأَيْتُ الطَّالِبَ menunjukkan ...","options":["Rafa''","Nashab","Jar","Jazm"],"answer":1,"explanation":"Dalam contoh ini الطَّالِبَ menjadi maf''ul bih dan bertanda fathah."},
+  {"question":"Tanda asli jar pada isim mufrad adalah ...","options":["Dhammah","Fathah","Kasrah","Sukun"],"answer":2,"explanation":"Tanda asli jar pada isim mufrad adalah kasrah."}
+ ]'),
+ ('tashrif-fiil-tsulatsi','Kuis Tashrif Tsulatsi','[
+  {"question":"Fi''il tsulatsi mujarrad memiliki berapa huruf asal?","options":["Dua","Tiga","Empat","Lima"],"answer":1,"explanation":"Tsulatsi menunjukkan tiga huruf asal."},
+  {"question":"Bentuk mudhari'' dari نَصَرَ pada contoh materi adalah ...","options":["نَصْرٌ","يَنْصُرُ","اُنْصُرْ","نَاصِرٌ"],"answer":1,"explanation":"Pasangan madhi dan mudhari'' pada contoh ini adalah نَصَرَ – يَنْصُرُ."},
+  {"question":"Bentuk amr dari نَصَرَ pada contoh materi adalah ...","options":["نَصَرَ","يَنْصُرُ","اُنْصُرْ","مَنْصُورٌ"],"answer":2,"explanation":"Bentuk perintah amr pada contoh ini adalah اُنْصُرْ."}
+ ]'),
+ ('isim-fail-maful','Kuis Isim Fa''il dan Maf''ul','[
+  {"question":"Bentuk isim fa''il dari كَتَبَ pada contoh materi adalah ...","options":["مَكْتُوبٌ","كَاتِبٌ","كِتَابٌ","يَكْتُبُ"],"answer":1,"explanation":"كَاتِبٌ menunjukkan pelaku pekerjaan menulis."},
+  {"question":"Bentuk isim maf''ul dari كَتَبَ pada contoh materi adalah ...","options":["كَاتِبٌ","كَتَبَ","مَكْتُوبٌ","يَكْتُبُ"],"answer":2,"explanation":"مَكْتُوبٌ menunjukkan sesuatu yang dikenai pekerjaan menulis."},
+  {"question":"Makna isim fa''il adalah ...","options":["Orang yang melakukan pekerjaan","Orang yang dikenai pekerjaan","Keterangan tempat","Kata yang menunjukkan waktu"],"answer":0,"explanation":"Isim fa''il menunjukkan pelaku pekerjaan."}
+ ]')
+) as v(slug,title,questions)
+join public.lessons l on l.slug=v.slug
+where not exists (
+ select 1 from public.quizzes q where q.lesson_id=l.id
+);

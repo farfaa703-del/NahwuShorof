@@ -52,8 +52,7 @@ export function QuizForm({
   function submit() {
     setError("");
 
-    if (answers.some((answer) => answer === undefined) ||
-        answers.length < total) {
+    if (Array.from({ length: total }, (_, index) => answers[index]).some((answer) => answer === undefined)) {
       setError(
         "Masih ada soal yang belum dijawab. Periksa kembali jawabanmu, ya!"
       );
@@ -102,7 +101,11 @@ export function QuizForm({
 
     return (
       <div className="space-y-5">
-        <section className="surface p-7 text-center">
+        <section className="surface quiz-result-pop relative overflow-hidden p-7 text-center">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-amber-300 via-emerald-400 to-sky-400" />
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#fff5d9] px-4 py-2 text-sm font-extrabold text-[#956b13]">
+            ⭐ {percentage >= 80 ? "Bintang 3 — Hebat!" : percentage >= 60 ? "Bintang 2 — Bagus!" : "Bintang 1 — Terus berlatih!"}
+          </div>
           <Trophy className="mx-auto text-forest" size={48} />
 
           <p className="mt-4 text-sm font-bold uppercase tracking-widest text-forest">
@@ -117,6 +120,10 @@ export function QuizForm({
           <p className="mt-2 text-[#68766e]">
             Jawaban benar {result.score} dari {result.total} soal.
           </p>
+          <div className="mx-auto mt-5 inline-flex items-center gap-2 rounded-2xl bg-[#edf4ec] px-5 py-3 text-forest">
+            <span className="text-xl">⚡</span>
+            <span className="text-left"><strong className="block text-xl">+{result.score * 10} XP</strong><span className="text-xs">XP pada sesi ini</span></span>
+          </div>
 
           <p className="mt-3 text-sm font-semibold text-forest">
             {percentage >= 80
@@ -164,16 +171,16 @@ export function QuizForm({
                       Soal {index + 1}
                     </p>
 
-                    <p className="mt-1 font-semibold text-ink">
+                    <p dir="auto" className="mt-1 font-semibold text-ink">
                       {item.question}
                     </p>
 
-                    <p className="mt-2 text-sm text-[#68766e]">
+                    <p dir="auto" className="mt-2 text-sm text-[#68766e]">
                       Jawabanmu:{" "}
                       {item.options[answers[index]] ?? "Belum dijawab"}
                     </p>
 
-                    <p className="mt-1 text-sm font-semibold text-forest">
+                    <p dir="auto" className="mt-1 text-sm font-semibold text-forest">
                       Jawaban benar: {item.options[item.answer]}
                     </p>
 
@@ -194,11 +201,11 @@ export function QuizForm({
 
   return (
     <div className="space-y-5">
-      <section className="surface p-5">
+      <section className="surface quiz-panel p-5">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-sm font-bold text-ink">
-              Latihan soal
+              🎮 Misi belajar
             </p>
             <p className="text-xs text-[#68766e]">
               Soal {current + 1} dari {total}
@@ -206,7 +213,7 @@ export function QuizForm({
           </div>
 
           <div className="rounded-full bg-[#edf4ec] px-3 py-2 text-xs font-bold text-forest">
-            {answeredCount}/{total} terjawab
+            ⚡ {answeredCount * 10} XP · {answeredCount}/{total} terjawab
           </div>
         </div>
 
@@ -218,7 +225,7 @@ export function QuizForm({
         </div>
       </section>
 
-      <section className="surface p-5 sm:p-7">
+      <section key={current} className="surface quiz-question-enter p-5 sm:p-7">
         <div className="mb-5 flex items-center gap-2">
           <CircleHelp className="text-forest" size={21} />
           <span className="text-xs font-bold uppercase tracking-widest text-forest">
@@ -226,7 +233,7 @@ export function QuizForm({
           </span>
         </div>
 
-        <h2 className="text-lg font-bold leading-8 text-ink sm:text-xl">
+        <h2 dir="auto" className="text-lg font-bold leading-8 text-ink sm:text-xl">
           {question.question}
         </h2>
 
@@ -241,8 +248,8 @@ export function QuizForm({
                 onClick={() => choose(index)}
                 className={`flex w-full items-center gap-3 rounded-2xl border p-4 text-left transition ${
                   selected
-                    ? "border-[#527d59] bg-[#edf4ec] text-forest"
-                    : "border-[#e5eae5] bg-white text-ink hover:border-[#9db49e]"
+                    ? "quiz-answer-selected border-[#527d59] bg-[#edf4ec] text-forest"
+                    : "border-[#e5eae5] bg-white text-ink hover:border-[#9db49e] hover:-translate-y-0.5"
                 }`}
               >
                 <span
@@ -255,7 +262,11 @@ export function QuizForm({
                   {String.fromCharCode(65 + index)}
                 </span>
 
-                <span className="flex-1 text-sm font-medium leading-6">
+                <span
+                  dir="auto"
+                  lang={/[\u0600-\u06FF]/.test(option) ? "ar" : "id"}
+                  className={`flex-1 text-sm font-medium leading-6 ${/[\u0600-\u06FF]/.test(option) ? "arabic text-right text-lg" : "text-left"}`}
+                >
                   {option}
                 </span>
 
