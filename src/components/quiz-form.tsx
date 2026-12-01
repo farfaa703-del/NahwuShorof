@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import type { QuizQuestion } from "@/lib/types";
+import { containsArabic, repairMojibake } from "@/lib/text";
 import { saveQuizAttempt } from "@/app/kuis/actions";
 
 export function QuizForm({
@@ -172,21 +173,21 @@ export function QuizForm({
                     </p>
 
                     <p dir="auto" className="mt-1 font-semibold text-ink">
-                      {item.question}
+                      {repairMojibake(item.question)}
                     </p>
 
                     <p dir="auto" className="mt-2 text-sm text-[#68766e]">
                       Jawabanmu:{" "}
-                      {item.options[answers[index]] ?? "Belum dijawab"}
+                      {repairMojibake(item.options[answers[index]] ?? "Belum dijawab")}
                     </p>
 
                     <p dir="auto" className="mt-1 text-sm font-semibold text-forest">
-                      Jawaban benar: {item.options[item.answer]}
+                      Jawaban benar: {repairMojibake(item.options[item.answer])}
                     </p>
 
                     {item.explanation && (
                       <p className="mt-2 rounded-xl bg-[#f4f7f1] p-3 text-sm leading-6 text-[#52645a]">
-                        {item.explanation}
+                        {repairMojibake(item.explanation)}
                       </p>
                     )}
                   </div>
@@ -234,11 +235,12 @@ export function QuizForm({
         </div>
 
         <h2 dir="auto" className="text-lg font-bold leading-8 text-ink sm:text-xl">
-          {question.question}
+          {repairMojibake(question.question)}
         </h2>
 
         <div className="mt-6 space-y-3">
           {question.options.map((option, index) => {
+            const safeOption = repairMojibake(option);
             const selected = answers[current] === index;
 
             return (
@@ -265,10 +267,10 @@ export function QuizForm({
 
                 <span
                   dir="auto"
-                  lang={/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(option) ? "ar" : "id"}
-                  className={`flex-1 text-sm font-medium leading-6 ${/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(option) ? "arabic text-right text-lg" : "text-left"}`}
+                  lang={containsArabic(safeOption) ? "ar" : "id"}
+                  className={`flex-1 text-sm font-medium leading-6 ${containsArabic(safeOption) ? "arabic text-right text-lg" : "text-left"}`}
                 >
-                  {option}
+                  {safeOption}
                 </span>
 
                 {selected && (

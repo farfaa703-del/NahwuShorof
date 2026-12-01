@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { repairMojibake } from "@/lib/text";
 
 async function requireAdmin() {
   const supabase = await createClient();
@@ -19,11 +20,11 @@ function makeSlug(value: string) {
 }
 
 function lessonPayload(formData: FormData) {
-  const title = String(formData.get("title") ?? "").trim();
+  const title = repairMojibake(String(formData.get("title") ?? "")).trim();
   const subject = String(formData.get("subject") ?? "nahwu");
-  const summary = String(formData.get("summary") ?? "").trim();
+  const summary = repairMojibake(String(formData.get("summary") ?? "")).trim();
   const level = String(formData.get("level") ?? "Dasar").trim();
-  const contentText = String(formData.get("content") ?? "").trim();
+  const contentText = repairMojibake(String(formData.get("content") ?? "")).trim();
   const slugInput = String(formData.get("slug") ?? "").trim();
   const published = formData.get("published") === "on";
   const orderNo = Number(formData.get("order_no") ?? 1);

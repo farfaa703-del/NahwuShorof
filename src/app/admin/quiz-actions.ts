@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type { QuizQuestion } from "@/lib/types";
+import { repairDatabaseText, repairMojibake } from "@/lib/text";
 
 async function requireAdmin() {
   const supabase = await createClient();
@@ -38,7 +39,7 @@ function isQuizQuestion(value: unknown): value is QuizQuestion {
 }
 
 function parseQuiz(formData: FormData) {
-  const title = String(formData.get("title") ?? "").trim();
+  const title = repairMojibake(String(formData.get("title") ?? "")).trim();
   const lessonId = String(formData.get("lesson_id") ?? "").trim();
   const published = formData.get("published") === "on";
   let parsedQuestions: unknown;
@@ -54,7 +55,7 @@ function parseQuiz(formData: FormData) {
     throw new Error("Tambahkan minimal satu pertanyaan.");
   }
 
-  const questions: unknown[] = parsedQuestions;
+  const questions: unknown[] = repairDatabaseText(parsedQuestions);
   if (!questions.every(isQuizQuestion)) {
     throw new Error("Setiap soal harus memiliki pertanyaan, empat opsi, dan satu jawaban benar.");
   }

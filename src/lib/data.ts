@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Lesson, Subject } from "@/lib/types";
+import { repairDatabaseText } from "@/lib/text";
 
 export async function getPublishedLessons(subject?: Subject): Promise<Lesson[]> {
   const supabase = await createClient();
@@ -16,7 +17,7 @@ export async function getPublishedLessons(subject?: Subject): Promise<Lesson[]> 
     console.error("Gagal mengambil materi:", error.message);
     return [];
   }
-  return (data ?? []) as Lesson[];
+  return repairDatabaseText((data ?? []) as Lesson[]);
 }
 
 export async function getLessonBySlug(slug: string): Promise<Lesson | null> {
@@ -29,5 +30,5 @@ export async function getLessonBySlug(slug: string): Promise<Lesson | null> {
     .maybeSingle();
 
   if (error || !data) return null;
-  return data as Lesson;
+  return repairDatabaseText(data as Lesson);
 }

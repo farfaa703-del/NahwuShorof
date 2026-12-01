@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import type { QuizQuestion } from "@/lib/types";
+import { repairDatabaseText, repairMojibake } from "@/lib/text";
 
 type LessonOption = { id: string; title: string; subject: string };
 type Props = {
@@ -27,7 +28,7 @@ export function QuizEditor({
   initialQuestions = [], error
 }: Props) {
   const [questions, setQuestions] = useState<QuizQuestion[]>(
-    initialQuestions.length ? initialQuestions : [blankQuestion()]
+    initialQuestions.length ? repairDatabaseText(initialQuestions) : [blankQuestion()]
   );
 
   function updateQuestion(index: number, patch: Partial<QuizQuestion>) {
@@ -48,12 +49,12 @@ export function QuizEditor({
       {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
       <div className="surface grid gap-5 p-6 md:grid-cols-2">
         <label className="block text-sm font-bold text-ink md:col-span-2">Judul kuis
-          <input name="title" className="field mt-2" required defaultValue={initialTitle} placeholder="Contoh: Kuis Isim, Fi'il, dan Huruf" />
+          <input name="title" className="field mt-2" required defaultValue={repairMojibake(initialTitle)} placeholder="Contoh: Kuis Isim, Fi'il, dan Huruf" />
         </label>
         <label className="block text-sm font-bold text-ink">Materi terkait
           <select name="lesson_id" className="field mt-2" required defaultValue={initialLessonId}>
             <option value="" disabled>Pilih materi</option>
-            {lessons.map((lesson) => <option key={lesson.id} value={lesson.id}>[{lesson.subject}] {lesson.title}</option>)}
+            {lessons.map((lesson) => <option key={lesson.id} value={lesson.id}>[{lesson.subject}] {repairMojibake(lesson.title)}</option>)}
           </select>
         </label>
         <label className="flex items-center gap-3 self-end pb-3 text-sm font-bold text-ink">

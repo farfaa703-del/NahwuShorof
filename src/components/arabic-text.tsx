@@ -1,4 +1,4 @@
-const ARABIC_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+import { containsArabic, repairMojibake } from "@/lib/text";
 
 export function ArabicText({
   children,
@@ -9,8 +9,8 @@ export function ArabicText({
   className?: string;
   as?: "div" | "p" | "span";
 }) {
-  const content = typeof children === "string" ? children : "";
-  const hasArabic = ARABIC_RE.test(content);
+  const content = typeof children === "string" ? repairMojibake(children) : children;
+  const hasArabic = typeof content === "string" && containsArabic(content);
 
   return (
     <Tag
@@ -19,7 +19,7 @@ export function ArabicText({
       className={`${hasArabic ? "arabic" : ""} ${className}`}
       style={{ unicodeBidi: "plaintext" }}
     >
-      {children}
+      {content}
     </Tag>
   );
 }

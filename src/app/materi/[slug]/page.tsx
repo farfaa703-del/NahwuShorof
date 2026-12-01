@@ -4,6 +4,7 @@ import { ArrowLeft, ClipboardList } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getLessonBySlug } from "@/lib/data";
 import { ArabicText } from "@/components/arabic-text";
+import { repairMojibake } from "@/lib/text";
 
 export default async function LessonPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -18,16 +19,16 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
       <Link href={lesson.subject === "nahwu" ? "/nahwu" : "/sharaf"} className="inline-flex items-center gap-2 text-sm font-bold text-forest"><ArrowLeft size={16} /> Kembali ke daftar materi</Link>
       <div className="mt-7">
         <span className="rounded-full bg-moss px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-forest">{lesson.subject} · {lesson.level}</span>
-        <h1 className="mt-4 text-3xl font-black leading-tight text-ink sm:text-4xl">{lesson.title}</h1>
-        <p className="mt-4 text-lg leading-8 text-[#65736b]">{lesson.summary}</p>
+        <h1 className="mt-4 text-3xl font-black leading-tight text-ink sm:text-4xl">{repairMojibake(lesson.title)}</h1>
+        <p className="mt-4 text-lg leading-8 text-[#65736b]">{repairMojibake(lesson.summary)}</p>
       </div>
       <div className="surface lesson-content mt-8 p-6 sm:p-9">
         {(lesson.content ?? []).map((block, index) => (
           <section key={index} className="mb-8 last:mb-0">
-            {block.heading && <h2 className="mb-3 text-xl font-extrabold text-ink">{block.heading}</h2>}
+            {block.heading && <h2 className="mb-3 text-xl font-extrabold text-ink">{repairMojibake(block.heading)}</h2>}
             {block.arabic && <ArabicText className="my-5 text-3xl text-ink">{block.arabic}</ArabicText>}
-            <p dir="auto">{block.body}</p>
-            {block.translation && <p className="mt-2 text-sm italic">{block.translation}</p>}
+            <p dir="auto">{repairMojibake(block.body)}</p>
+            {block.translation && <p className="mt-2 text-sm italic">{repairMojibake(block.translation)}</p>}
           </section>
         ))}
       </div>

@@ -4,6 +4,7 @@ import { BookPlus, Pencil, Trash2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { deleteLesson } from "@/app/admin/actions";
 import type { Lesson } from "@/lib/types";
+import { repairDatabaseText } from "@/lib/text";
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ success?: string; error?: string }> }) {
   const params = await searchParams;
@@ -14,7 +15,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   if (profile?.role !== "admin") redirect("/dashboard");
 
   const { data } = await supabase.from("lessons").select("*").order("created_at", { ascending: false });
-  const lessons = (data ?? []) as Lesson[];
+  const lessons = repairDatabaseText((data ?? []) as Lesson[]);
 
   return (
     <section className="container-page py-10">
