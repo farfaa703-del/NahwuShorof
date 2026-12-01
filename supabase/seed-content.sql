@@ -113,3 +113,105 @@ join public.lessons l on l.slug=v.slug
 where not exists (
  select 1 from public.quizzes q where q.lesson_id=l.id
 );
+
+
+-- Materi tambahan tahap 2: memperluas jalur Nahwu dan Sharaf.
+-- Dijalankan berulang kali dengan aman berdasarkan slug materi dan relasi kuis.
+insert into public.lessons
+(slug,title,subject,level,summary,content,published,order_no)
+values
+('isim-fiil-huruf','Pembagian Kalimah: Isim, Fi''il, dan Huruf','nahwu','Dasar','Membedakan tiga jenis kalimah dalam Bahasa Arab melalui contoh sederhana.',
+'[
+ {"heading":"Tiga jenis kalimah","body":"Dalam pengantar ilmu Nahwu, kalimah dibagi menjadi tiga: isim, fi''il, dan huruf. Masing-masing memiliki ciri dan fungsi yang berbeda."},
+ {"heading":"Isim","body":"Isim menunjukkan makna yang tidak terikat waktu. Contohnya كِتَابٌ (buku) dan طَالِبٌ (siswa).","arabic":"كِتَابٌ ، طَالِبٌ"},
+ {"heading":"Fi''il","body":"Fi''il menunjukkan pekerjaan atau peristiwa yang berkaitan dengan waktu. Contohnya كَتَبَ (telah menulis).","arabic":"كَتَبَ"},
+ {"heading":"Huruf","body":"Huruf dalam pembahasan ini memiliki makna ketika bergabung dengan kata lain. Contohnya فِي (di dalam) dan مِنْ (dari).","arabic":"فِي ، مِنْ"},
+ {"heading":"Ringkasan","body":"Perhatikan makna dan penggunaannya dalam kalimat. Jangan menentukan jenis kata hanya dari terjemahan satu kata tanpa melihat konteks."}
+]'::jsonb,true,1),
+('mubtada-khabar','Mubtada dan Khabar','nahwu','Dasar','Mengenal dua unsur utama dalam jumlah ismiyah sederhana.',
+'[
+ {"heading":"Jumlah ismiyah","body":"Jumlah ismiyah adalah kalimat nominal yang pada pola dasarnya diawali isim. Salah satu bentuk pengantarnya tersusun dari mubtada dan khabar."},
+ {"heading":"Mubtada","body":"Mubtada merupakan isim yang menjadi pokok pembicaraan dalam pola jumlah ismiyah sederhana. Contoh: الْعِلْمُ نَافِعٌ.","arabic":"الْعِلْمُ"},
+ {"heading":"Khabar","body":"Khabar memberikan informasi tentang mubtada. Pada contoh الْعِلْمُ نَافِعٌ, kata نَافِعٌ menjadi khabar.","arabic":"نَافِعٌ"},
+ {"heading":"Contoh utuh","body":"Dalam kalimat berikut, الْبَيْتُ adalah mubtada dan كَبِيرٌ adalah khabar.","arabic":"الْبَيْتُ كَبِيرٌ","translation":"Rumah itu besar."},
+ {"heading":"Catatan","body":"Pembahasan ini menggunakan pola dasar. Susunan jumlah ismiyah dapat berkembang dengan unsur dan ketentuan yang lebih luas."}
+]'::jsonb,true,2),
+('huruf-jar','Huruf Jar dan Isim Majrur','nahwu','Dasar','Memahami pengaruh huruf jar terhadap isim setelahnya.',
+'[
+ {"heading":"Pengertian huruf jar","body":"Huruf jar merupakan huruf yang menyebabkan isim setelahnya berkedudukan majrur. Contoh huruf jar yang umum adalah مِنْ، إِلَى، فِي، عَلَى، بِـ." ,"arabic":"مِنْ ، إِلَى ، فِي ، عَلَى ، بِـ"},
+ {"heading":"Contoh فِي","body":"Pada frasa فِي الْمَسْجِدِ, kata الْمَسْجِدِ berada setelah فِي dan menjadi isim majrur.","arabic":"فِي الْمَسْجِدِ","translation":"Di dalam masjid"},
+ {"heading":"Contoh مِنْ","body":"Pada frasa مِنَ الْبَيْتِ, kata الْبَيْتِ menjadi isim majrur setelah مِنْ.","arabic":"مِنَ الْبَيْتِ","translation":"Dari rumah"},
+ {"heading":"Tanda jar","body":"Pada isim mufrad, tanda asli jar adalah kasrah. Perhatikan harakat akhir pada الْمَسْجِدِ dan الْبَيْتِ."}
+]'::jsonb,true,6),
+('dhamir-munfashil','Dhamir Munfashil','nahwu','Menengah','Mengenal kata ganti terpisah dalam Bahasa Arab.',
+'[
+ {"heading":"Pengertian dhamir","body":"Dhamir adalah kata ganti. Dhamir munfashil merupakan kata ganti yang ditulis terpisah dari kata lain."},
+ {"heading":"Contoh dhamir orang pertama","body":"أَنَا berarti saya, sedangkan نَحْنُ berarti kami atau kita.","arabic":"أَنَا — نَحْنُ"},
+ {"heading":"Contoh dhamir orang kedua","body":"أَنْتَ digunakan untuk kamu laki-laki tunggal dan أَنْتِ untuk kamu perempuan tunggal.","arabic":"أَنْتَ — أَنْتِ"},
+ {"heading":"Contoh dhamir orang ketiga","body":"هُوَ berarti dia laki-laki dan هِيَ berarti dia perempuan.","arabic":"هُوَ — هِيَ"},
+ {"heading":"Catatan","body":"Bentuk dhamir berubah sesuai orang, jumlah, dan jenis. Pelajari pasangan bentuknya secara bertahap."}
+]'::jsonb,true,7),
+('fiil-lazim-mutaaddi','Fi''il Lazim dan Muta''addi','sharaf','Menengah','Membedakan kata kerja yang cukup dengan fa''il dan yang membutuhkan objek.',
+'[
+ {"heading":"Fi''il lazim","body":"Fi''il lazim adalah kata kerja yang maknanya cukup dengan fa''il dan tidak membutuhkan maf''ul bih secara langsung dalam pola dasarnya. Contoh: جَلَسَ الطَّالِبُ.","arabic":"جَلَسَ الطَّالِبُ","translation":"Siswa itu telah duduk."},
+ {"heading":"Fi''il muta''addi","body":"Fi''il muta''addi adalah kata kerja yang melampaui fa''il kepada maf''ul bih. Contoh: قَرَأَ الطَّالِبُ الْكِتَابَ.","arabic":"قَرَأَ الطَّالِبُ الْكِتَابَ","translation":"Siswa itu membaca buku."},
+ {"heading":"Mengenali objek","body":"Pada contoh قَرَأَ الطَّالِبُ الْكِتَابَ, الْكِتَابَ menjadi maf''ul bih yang dikenai pekerjaan membaca.","arabic":"الْكِتَابَ"},
+ {"heading":"Catatan","body":"Klasifikasi ini merupakan pengantar. Beberapa fi''il dapat digunakan dengan konstruksi berbeda sesuai makna dan konteks."}
+]'::jsonb,true,5),
+('wazan-tsulatsi-mujarrad','Pola Wazan Fi''il Tsulatsi Mujarrad','sharaf','Menengah','Mengenal pola dasar fi''il tsulatsi mujarrad dengan contoh.',
+'[
+ {"heading":"Mengenal pola","body":"Fi''il tsulatsi mujarrad memiliki tiga huruf asal. Dalam pembelajaran sharaf, pola atau wazan membantu mengenali susunan huruf dan harakat."},
+ {"heading":"Pola فَعَلَ","body":"Contoh kata كَتَبَ mengikuti pola فَعَلَ.","arabic":"فَعَلَ — كَتَبَ"},
+ {"heading":"Pola فَعِلَ","body":"Contoh kata عَلِمَ mengikuti pola فَعِلَ.","arabic":"فَعِلَ — عَلِمَ"},
+ {"heading":"Pola فَعُلَ","body":"Contoh kata حَسُنَ mengikuti pola فَعُلَ.","arabic":"فَعُلَ — حَسُنَ"},
+ {"heading":"Latihan membandingkan","body":"Cocokkan huruf pertama, kedua, dan ketiga pada kata dengan ف، ع، ل. Perhatikan pula harakat setiap huruf."}
+]'::jsonb,true,6)
+on conflict (slug) do update set
+ title=excluded.title, subject=excluded.subject, level=excluded.level,
+ summary=excluded.summary, content=excluded.content,
+ published=true, order_no=excluded.order_no, updated_at=now();
+
+insert into public.quizzes (lesson_id,title,questions,published)
+select l.id, v.title, v.questions::jsonb, true
+from (values
+ ('isim-fiil-huruf','Kuis Pembagian Kalimah','[
+  {"question":"Kalimah dalam pengantar Nahwu dibagi menjadi berapa jenis?","options":["Dua","Tiga","Empat","Lima"],"answer":1,"explanation":"Pembagian dasar kalimah terdiri atas isim, fi''il, dan huruf."},
+  {"question":"Kata كِتَابٌ termasuk jenis ...","options":["Isim","Fi''il","Huruf","Jumlah"],"answer":0,"explanation":"كِتَابٌ bermakna buku dan termasuk isim."},
+  {"question":"Kata كَتَبَ termasuk jenis ...","options":["Isim","Fi''il","Huruf","Dhamir"],"answer":1,"explanation":"كَتَبَ merupakan fi''il madhi yang menunjukkan pekerjaan telah terjadi."},
+  {"question":"Manakah contoh huruf dalam pembagian kalimah?","options":["طَالِبٌ","يَكْتُبُ","فِي","مَكْتُوبٌ"],"answer":2,"explanation":"فِي merupakan huruf yang bermakna di dalam ketika bergabung dengan kata lain."}
+ ]'),
+ ('mubtada-khabar','Kuis Mubtada dan Khabar','[
+  {"question":"Pada الْبَيْتُ كَبِيرٌ, kata الْبَيْتُ berfungsi sebagai ...","options":["Khabar","Mubtada","Fi''il","Maf''ul bih"],"answer":1,"explanation":"الْبَيْتُ menjadi pokok pembicaraan sehingga berfungsi sebagai mubtada."},
+  {"question":"Pada الْعِلْمُ نَافِعٌ, kata نَافِعٌ berfungsi sebagai ...","options":["Mubtada","Fa''il","Khabar","Huruf jar"],"answer":2,"explanation":"نَافِعٌ memberikan informasi tentang الْعِلْمُ sehingga menjadi khabar."},
+  {"question":"Pola dasar jumlah ismiyah pada materi ini terdiri dari ...","options":["Fi''il dan fa''il","Huruf dan isim","Mubtada dan khabar","Fi''il dan maf''ul"],"answer":2,"explanation":"Pola dasar yang dipelajari tersusun dari mubtada dan khabar."},
+  {"question":"Arti الْبَيْتُ كَبِيرٌ adalah ...","options":["Rumah itu besar","Rumah itu baru","Siswa itu besar","Buku itu bermanfaat"],"answer":0,"explanation":"الْبَيْتُ berarti rumah dan كَبِيرٌ berarti besar."}
+ ]'),
+ ('huruf-jar','Kuis Huruf Jar','[
+  {"question":"Huruf jar menyebabkan isim setelahnya berkedudukan ...","options":["Marfu''","Manshub","Majrur","Majzum"],"answer":2,"explanation":"Isim yang terletak setelah huruf jar berkedudukan majrur."},
+  {"question":"Pada فِي الْمَسْجِدِ, kata الْمَسْجِدِ adalah ...","options":["Fi''il","Isim majrur","Fa''il","Khabar"],"answer":1,"explanation":"الْمَسْجِدِ menjadi isim majrur setelah huruf jar فِي."},
+  {"question":"Manakah yang merupakan huruf jar?","options":["مِنْ","كَتَبَ","طَالِبٌ","هُوَ"],"answer":0,"explanation":"مِنْ merupakan salah satu huruf jar yang umum dipelajari."},
+  {"question":"Tanda asli jar pada isim mufrad adalah ...","options":["Dhammah","Fathah","Kasrah","Sukun"],"answer":2,"explanation":"Kasrah merupakan tanda asli jar pada isim mufrad."}
+ ]'),
+ ('dhamir-munfashil','Kuis Dhamir Munfashil','[
+  {"question":"Arti أَنَا adalah ...","options":["Kami/kita","Saya","Dia laki-laki","Kamu perempuan"],"answer":1,"explanation":"أَنَا merupakan dhamir orang pertama tunggal yang berarti saya."},
+  {"question":"Dhamir نَحْنُ berarti ...","options":["Saya","Kamu","Kami atau kita","Dia perempuan"],"answer":2,"explanation":"نَحْنُ digunakan untuk orang pertama jamak."},
+  {"question":"Bentuk dhamir untuk dia perempuan adalah ...","options":["هُوَ","هِيَ","أَنْتَ","أَنَا"],"answer":1,"explanation":"هِيَ merupakan dhamir orang ketiga perempuan tunggal."},
+  {"question":"أَنْتَ digunakan untuk ...","options":["Kamu laki-laki tunggal","Kamu perempuan tunggal","Dia laki-laki","Kami"],"answer":0,"explanation":"أَنْتَ adalah dhamir orang kedua laki-laki tunggal."}
+ ]'),
+ ('fiil-lazim-mutaaddi','Kuis Fi''il Lazim dan Muta''addi','[
+  {"question":"Fi''il lazim pada pola dasarnya tidak membutuhkan ... secara langsung","options":["Fa''il","Maf''ul bih","Fi''il","Harakat"],"answer":1,"explanation":"Fi''il lazim cukup dengan fa''il dan tidak membutuhkan maf''ul bih secara langsung pada pola dasarnya."},
+  {"question":"Pada جَلَسَ الطَّالِبُ, kata جَلَسَ merupakan contoh ...","options":["Fi''il muta''addi","Fi''il lazim","Isim maf''ul","Huruf jar"],"answer":1,"explanation":"جَلَسَ الطَّالِبُ merupakan contoh fi''il lazim dalam materi."},
+  {"question":"Pada قَرَأَ الطَّالِبُ الْكِتَابَ, الْكِتَابَ berfungsi sebagai ...","options":["Fa''il","Mubtada","Maf''ul bih","Khabar"],"answer":2,"explanation":"الْكِتَابَ merupakan objek yang dikenai pekerjaan membaca."},
+  {"question":"Fi''il muta''addi adalah fi''il yang ...","options":["Membutuhkan objek dalam pola penggunaannya","Selalu diawali huruf jar","Tidak memiliki fa''il","Hanya menunjukkan waktu lampau"],"answer":0,"explanation":"Fi''il muta''addi melampaui fa''il kepada maf''ul bih."}
+ ]'),
+ ('wazan-tsulatsi-mujarrad','Kuis Pola Wazan Tsulatsi','[
+  {"question":"Fi''il tsulatsi mujarrad memiliki huruf asal sebanyak ...","options":["Satu","Dua","Tiga","Empat"],"answer":2,"explanation":"Tsulatsi menunjukkan tiga huruf asal."},
+  {"question":"Kata كَتَبَ mengikuti pola ...","options":["فَعِلَ","فَعَلَ","فَعُلَ","فَاعِلٌ"],"answer":1,"explanation":"كَتَبَ mengikuti pola فَعَلَ."},
+  {"question":"Kata عَلِمَ mengikuti pola ...","options":["فَعَلَ","فَعُلَ","فَعِلَ","مَفْعُولٌ"],"answer":2,"explanation":"Harakat kata عَلِمَ sesuai pola فَعِلَ."},
+  {"question":"Kata حَسُنَ mengikuti pola ...","options":["فَعُلَ","فَعِلَ","فَعَلَ","فَاعِلٌ"],"answer":0,"explanation":"حَسُنَ mengikuti pola فَعُلَ."}
+ ]')
+) as v(slug,title,questions)
+join public.lessons l on l.slug=v.slug
+where not exists (
+ select 1 from public.quizzes q where q.lesson_id=l.id
+);

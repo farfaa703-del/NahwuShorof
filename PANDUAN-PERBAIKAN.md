@@ -1,52 +1,32 @@
-# Panduan memasang perbaikan Nahwu Shorof
+# Panduan pembaruan Nahwu Sharaf Academy
 
-File ZIP ini berisi pembaruan kode website. Supabase adalah database terpisah, jadi perubahan materi perlu dijalankan satu kali melalui SQL Editor.
+Pembaruan ini berisi penyegaran tampilan, animasi kuis, perbaikan deteksi teks Arab, serta materi dan kuis tambahan.
 
-## A. Perbarui kode website
+## 1. Perbarui source code
+1. Ekstrak ZIP ini.
+2. Unggah isi folder proyek ke repository GitHub yang saat ini terhubung dengan Vercel (branch yang digunakan untuk deployment).
+3. Commit perubahan. Vercel akan menjalankan deployment otomatis.
+4. Pantau Build Logs jika deployment gagal.
 
-1. Unduh dan ekstrak ZIP pembaruan.
-2. Buka folder `NahwuShorof-updated`.
-3. Unggah/perbarui isi folder proyek tersebut ke repository GitHub `NahwuShorof` pada branch `main` (jangan membuat repository baru).
-4. Setelah commit berhasil, Vercel biasanya menjalankan deployment otomatis.
-5. Jika deployment gagal, buka Vercel → Deployments → pilih deployment terbaru → Build Logs.
+## 2. Perbarui database Supabase
+1. Buka Supabase Dashboard project yang dipakai website.
+2. Masuk ke SQL Editor → New query.
+3. Buka `supabase/seed-content.sql` dari folder ini.
+4. Salin seluruh isi file dan jalankan di SQL Editor.
+5. Periksa tabel `lessons` dan `quizzes`.
 
-## B. Perbarui materi dan kuis di Supabase
+Seed SQL menambahkan materi dan kuis secara idempotent berdasarkan slug. Jalankan setelah skema awal `supabase/schema.sql` tersedia. Materi baru mencakup pembagian kalimah, mubtada-khabar, huruf jar, dhamir munfashil, fi'il lazim-muta'addi, dan pola wazan tsulatsi mujarrad. File seed sebelumnya tetap disertakan.
 
-1. Buka dashboard Supabase untuk project yang dipakai website.
-2. Pilih **SQL Editor** (bukan Logs).
-3. Klik **New query**.
-4. Buka file `supabase/seed-content.sql` dari ZIP ini, salin seluruh isinya, lalu tempel ke SQL Editor.
-5. Klik **Run** dan tunggu pesan berhasil.
+## 3. Catatan teks Arab
+Komponen Arab dan CSS sekarang menggunakan rentang Unicode Arab yang lebih luas, arah RTL, isolasi teks campuran, serta fallback font Noto Naskh Arabic/Amiri. Untuk tampilan terbaik, pastikan perangkat pengguna memiliki font Arab yang memadai atau aktifkan akses internet agar font web dapat dimuat jika kelak ditambahkan.
 
-File SQL tersebut memperbaiki materi Wazan dan Mauzun serta Fi'il Madhi/Mudhari'/Amr, lalu menambahkan lima materi baru: Tanda-Tanda Isim, Jumlah Fi'liyah, I'rab Dasar, Tashrif Fi'il Tsulatsi Mujarrad, dan Isim Fa'il/Maf'ul. File ini dapat dijalankan ulang tanpa menggandakan materi. Kuis contoh hanya ditambahkan jika materi tersebut belum memiliki kuis.
+## 4. Pengujian setelah deploy
+- Buka halaman utama di desktop dan ponsel.
+- Periksa contoh Arab berharakat pada materi dan pilihan jawaban kuis.
+- Coba navigasi maju/mundur dan navigasi nomor soal.
+- Pastikan animasi berjalan dan tetap nyaman saat preferensi reduced motion aktif.
+- Selesaikan kuis untuk memeriksa skor, XP, dan pembahasan.
+- Periksa jumlah materi dan kuis baru di halaman Nahwu/Sharaf.
 
-## C. Atur agar konfirmasi email dan login berjalan
-
-Di Vercel → Project → Settings → Environment Variables, pastikan ada tiga variabel berikut:
-
-- `NEXT_PUBLIC_SUPABASE_URL` — URL project Supabase.
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY` — anon/public key Supabase (bukan service_role).
-- `NEXT_PUBLIC_SITE_URL` — isi tepat `https://nahwu-shorof.vercel.app`.
-
-Simpan perubahan lalu lakukan **Redeploy**.
-
-Kemudian di Supabase → Authentication → URL Configuration:
-
-- Site URL: `https://nahwu-shorof.vercel.app`
-- Redirect URLs: `https://nahwu-shorof.vercel.app/auth/callback`
-- Untuk tes lokal (opsional), tambahkan `http://localhost:3000/auth/callback`.
-
-Jika opsi **Confirm email** aktif, setelah daftar pengguna harus membuka email dan menekan tautan konfirmasi terlebih dahulu. Periksa juga folder Spam. Setelah itu baru login. Jika konfirmasi email dimatikan, pengguna dapat login langsung setelah pendaftaran, sesuai pengaturan keamanan project.
-
-## D. Cara mengecek
-
-1. Buka `https://nahwu-shorof.vercel.app`.
-2. Buka materi Sharaf dan periksa tampilan huruf Arab serta harakat.
-3. Coba kuis: pilih jawaban, pindah soal, lalu selesaikan untuk melihat skor, bintang, XP sesi, dan pembahasan.
-4. Coba daftar menggunakan email baru. Jika konfirmasi email aktif, konfirmasi melalui email. Setelah itu login.
-5. Jika akun lama masih gagal login, pastikan email sudah dikonfirmasi dan kata sandi yang dimasukkan sama dengan saat daftar.
-
-## Catatan
-
-- Saya tidak dapat masuk ke akun Supabase atau Vercel milikmu, sehingga pengaturan URL, environment variables, dan eksekusi SQL tetap perlu kamu lakukan.
-- Build belum dapat diuji penuh di lingkungan ini karena instalasi dependensi npm mengalami timeout. Kode sudah diperiksa untuk kesalahan sintaks TypeScript, tetapi deployment Vercel tetap perlu dipantau.
+## 5. Batasan akses
+Pembaruan kode dan SQL disiapkan, tetapi deployment ke Vercel serta eksekusi SQL di Supabase membutuhkan akses akun pemilik project. File ini tidak berisi credential atau secret Supabase.

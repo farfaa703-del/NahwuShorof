@@ -2,104 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: light;
-}
-
+:root { color-scheme: light; }
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
-
 body {
   margin: 0;
-  background: #faf8f1;
+  background:
+    radial-gradient(circle at 8% 5%, rgba(221, 235, 218, .42), transparent 25rem),
+    #f7f8f4;
   color: #18352d;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
-
 a { color: inherit; text-decoration: none; }
-
 button, input, textarea, select { font: inherit; }
+button:focus-visible, a:focus-visible { outline: 3px solid rgba(23,107,82,.35); outline-offset: 3px; }
 
 .arabic {
   direction: rtl;
   text-align: right;
-  font-family: "Amiri", "Noto Naskh Arabic", "Scheherazade New", "Traditional Arabic", "Times New Roman", serif;
-  line-height: 2;
+  font-family: "Noto Naskh Arabic", "Amiri", "Scheherazade New", "Traditional Arabic", "Times New Roman", serif;
+  line-height: 2.15;
   unicode-bidi: isolate;
   font-variant-ligatures: contextual;
   text-rendering: optimizeLegibility;
+  letter-spacing: 0;
 }
+[lang="ar"], [dir="rtl"] { unicode-bidi: isolate; }
 
-.container-page {
-  width: min(1120px, calc(100% - 40px));
-  margin-inline: auto;
-}
-
+.container-page { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
 .surface {
-  border: 1px solid #e8e4d8;
-  background: rgba(255,255,255,.82);
-  border-radius: 20px;
-  box-shadow: 0 12px 40px rgba(24, 53, 45, 0.05);
+  border: 1px solid rgba(224, 230, 220, .95);
+  background: rgba(255,255,255,.9);
+  border-radius: 24px;
+  box-shadow: 0 14px 45px rgba(24,53,45,.055);
+  backdrop-filter: blur(10px);
 }
-
 .btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border-radius: 999px;
-  background: #176b52;
-  color: white;
-  padding: 11px 18px;
-  font-weight: 700;
-  transition: .2s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 999px; background: linear-gradient(135deg,#176b52,#12533f);
+  color: white; padding: 12px 20px; font-weight: 750;
+  box-shadow: 0 8px 18px rgba(23,107,82,.15); transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
 }
-.btn-primary:hover { background: #10543f; transform: translateY(-1px); }
-
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(23,107,82,.2); filter: saturate(1.08); }
+.btn-primary:disabled, .btn-secondary:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 .btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #d8e2d8;
-  border-radius: 999px;
-  color: #176b52;
-  background: white;
-  padding: 10px 17px;
-  font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid #d8e2d8; border-radius: 999px; color: #176b52;
+  background: white; padding: 11px 18px; font-weight: 700; transition: .2s ease;
 }
-.btn-secondary:hover { background: #f0f6f0; }
-
+.btn-secondary:hover { background: #f0f6f0; border-color: #b9d0bd; transform: translateY(-1px); }
 .field {
-  width: 100%;
-  border: 1px solid #dcded5;
-  border-radius: 12px;
-  background: white;
-  padding: 11px 13px;
-  outline: none;
+  width: 100%; border: 1px solid #dcded5; border-radius: 14px;
+  background: white; padding: 12px 14px; outline: none; transition: box-shadow .2s,border-color .2s;
 }
-.field:focus { border-color: #176b52; box-shadow: 0 0 0 3px rgba(23,107,82,.1); }
+.field:focus { border-color: #176b52; box-shadow: 0 0 0 4px rgba(23,107,82,.09); }
+.lesson-content p { line-height: 1.9; color: #52635b; white-space: pre-line; }
 
-.lesson-content p { line-height: 1.85; color: #52635b; white-space: pre-line; }
-
-
-/* Animasi ringan untuk pengalaman kuis bergaya game */
-.quiz-question-enter { animation: quiz-enter .32s ease both; }
-.quiz-result-pop { animation: quiz-pop .45s cubic-bezier(.2,.8,.2,1) both; }
-.quiz-answer-selected { animation: answer-pulse .28s ease; }
-@keyframes quiz-enter {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes quiz-pop {
-  from { opacity: 0; transform: scale(.96) translateY(8px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
-@keyframes answer-pulse {
-  0% { transform: scale(.985); }
-  65% { transform: scale(1.01); }
-  100% { transform: scale(1); }
-}
+/* Quiz motion: subtle, quick, and respectful of reduced-motion settings. */
+.quiz-question-enter { animation: quiz-enter .38s cubic-bezier(.2,.75,.25,1) both; }
+.quiz-result-pop { animation: quiz-pop .5s cubic-bezier(.2,.8,.2,1) both; }
+.quiz-answer-selected { animation: answer-pulse .3s ease; }
+.quiz-option { transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease; }
+.quiz-option:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(24,53,45,.06); }
+.quiz-progress-fill { transition: width .45s cubic-bezier(.2,.8,.2,1); }
+.quiz-number { transition: transform .18s ease, background .18s ease; }
+.quiz-number:hover { transform: scale(1.07); }
+.hero-orb { animation: float-orb 8s ease-in-out infinite; }
+@keyframes quiz-enter { from { opacity:0; transform:translateY(13px) scale(.99); } to { opacity:1; transform:translateY(0) scale(1); } }
+@keyframes quiz-pop { from { opacity:0; transform:scale(.94) translateY(12px); } to { opacity:1; transform:scale(1) translateY(0); } }
+@keyframes answer-pulse { 0% { transform:scale(.985); } 60% { transform:scale(1.012); } 100% { transform:scale(1); } }
+@keyframes float-orb { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-12px); } }
 @media (prefers-reduced-motion: reduce) {
-  .quiz-question-enter, .quiz-result-pop, .quiz-answer-selected { animation: none; }
+  *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }

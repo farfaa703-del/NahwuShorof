@@ -219,7 +219,7 @@ export function QuizForm({
 
         <div className="mt-4 h-2 overflow-hidden rounded-full bg-[#e8eee8]">
           <div
-            className="h-full rounded-full bg-forest transition-all duration-300"
+            className="quiz-progress-fill h-full rounded-full bg-forest"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -245,8 +245,9 @@ export function QuizForm({
               <button
                 key={index}
                 type="button"
+                aria-pressed={selected}
                 onClick={() => choose(index)}
-                className={`flex w-full items-center gap-3 rounded-2xl border p-4 text-left transition ${
+                className={`quiz-option flex w-full items-center gap-3 rounded-2xl border p-4 text-left transition ${
                   selected
                     ? "quiz-answer-selected border-[#527d59] bg-[#edf4ec] text-forest"
                     : "border-[#e5eae5] bg-white text-ink hover:border-[#9db49e] hover:-translate-y-0.5"
@@ -264,8 +265,8 @@ export function QuizForm({
 
                 <span
                   dir="auto"
-                  lang={/[\u0600-\u06FF]/.test(option) ? "ar" : "id"}
-                  className={`flex-1 text-sm font-medium leading-6 ${/[\u0600-\u06FF]/.test(option) ? "arabic text-right text-lg" : "text-left"}`}
+                  lang={/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(option) ? "ar" : "id"}
+                  className={`flex-1 text-sm font-medium leading-6 ${/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(option) ? "arabic text-right text-lg" : "text-left"}`}
                 >
                   {option}
                 </span>
@@ -354,7 +355,7 @@ export function QuizForm({
                 setCurrent(index);
                 setError("");
               }}
-              className={`h-9 w-9 rounded-xl text-sm font-bold transition ${
+              className={`quiz-number h-9 w-9 rounded-xl text-sm font-bold transition ${
                 current === index
                   ? "bg-forest text-white"
                   : answers[index] !== undefined
