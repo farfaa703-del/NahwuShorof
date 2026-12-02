@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     default: "Nahwu Sharaf Academy",
     template: "%s | Nahwu Sharaf Academy"
   },
-  description: "Platform belajar Nahwu dan Sharaf dasar dengan materi, tabel tashrif, dan latihan interaktif."
+  description: "Platform pembelajaran Nahwu dan Sharaf dengan jalur belajar bertahap, latihan interaktif, XP, dan progres harian."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

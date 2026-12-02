@@ -1,7 +1,7 @@
 {
   "project": "Nahwu Sharaf Academy",
-  "type": "Full-stack MVP",
-  "files": 39,
+  "type": "Full-stack learning platform MVP — gamified UI release 1",
+  "files": 67,
   "stack": [
     "Next.js",
     "React",
@@ -17,6 +17,11 @@
     "quiz scoring",
     "admin lesson CRUD",
     "tashrif table",
-    "admin quiz CRUD"
+    "admin quiz CRUD",
+    "interactive Nahwu and Sharaf learning path",
+    "student XP and streak dashboard",
+    "daily activity tracking and achievement indicators",
+    "responsive mobile navigation",
+    "reduced-motion-aware UI animations"
   ]
 }

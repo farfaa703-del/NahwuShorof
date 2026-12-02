@@ -8,10 +8,12 @@ Aplikasi full-stack pembelajaran Nahwu dan Sharaf dasar berbasis Next.js dan Sup
 - Detail materi dengan dukungan teks Arab RTL.
 - Tabel pengantar tashrif lughawi 14 dhamir.
 - Registrasi, login, dan logout menggunakan Supabase Auth.
-- Dashboard siswa untuk melihat ringkasan progres dan riwayat latihan.
-- Kuis pilihan ganda dengan pemeriksaan jawaban di server.
+- Dashboard siswa dengan ringkasan XP, streak, target harian, aktivitas 7 hari, pencapaian, dan riwayat latihan.
+- Peta jalur belajar Nahwu dan Sharaf dengan pemilih jalur interaktif.
+- Kuis pilihan ganda dengan pemeriksaan jawaban di server dan reward XP.
 - Dashboard admin untuk membuat, mengedit, menghapus, dan menerbitkan materi serta kuis.
 - PostgreSQL dan Row Level Security (RLS) melalui Supabase.
+- Animasi CSS yang menghormati pengaturan reduced motion dan navigasi khusus perangkat mobile.
 
 ## Teknologi
 
@@ -34,7 +36,7 @@ Buat project baru di [Supabase](https://supabase.com/), lalu buka **Project Sett
 npm install
 ```
 
-Salin `.env.example` menjadi `.env.local`, lalu isi:
+Salin `.env.example` menjadi `.env.local`, lalu isi dengan kredensial project Supabase milikmu:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
@@ -51,9 +53,20 @@ Jangan memasukkan `service_role` key ke variabel `NEXT_PUBLIC_*` atau ke source 
 3. Buka file `supabase/schema.sql`.
 4. Jalankan seluruh SQL.
 5. Periksa tabel `profiles`, `lessons`, `quizzes`, dan `quiz_attempts`.
-6. Setelah itu jalankan juga `supabase/seed-content.sql` untuk memperbarui contoh Sharaf dan menambahkan materi serta kuis tambahan. File ini aman dijalankan ulang untuk materi/kuis dengan slug dan judul yang sama.
+6. Jalankan `supabase/seed-content.sql` untuk menambahkan materi dan kuis contoh.
+7. Jalankan `supabase/gamification.sql` untuk mengaktifkan XP, streak, dan aktivitas harian. Migrasi ini bersifat aditif dan aman dijalankan satu kali pada project yang sudah memiliki skema MVP.
 
-File SQL membuat tabel, trigger profil otomatis, policy RLS, empat materi contoh, dan dua kuis contoh.
+`schema.sql` membuat tabel inti, trigger profil otomatis, policy RLS, empat materi contoh, dan dua kuis contoh. `gamification.sql` menambahkan tabel aktivitas serta fungsi XP dan streak.
+
+
+Aturan reward saat ini:
+- Setiap jawaban benar yang meningkatkan skor terbaik pada kuis yang sama memberikan 10 XP.
+- Pertama kali mencapai nilai sempurna pada kuis tersebut mendapatkan bonus 5 XP.
+- Mengulang kuis dengan skor yang sama atau lebih rendah tidak menambah XP, tetapi aktivitas latihan tetap tercatat.
+- Streak dihitung berdasarkan hari kalender WIB (Asia/Jakarta) ketika siswa menyelesaikan kuis.
+- Target harian pada dashboard adalah 20 XP; target ini merupakan indikator motivasi, bukan batas perolehan XP.
+
+Tabel `daily_activity` hanya dapat dibaca oleh pemilik akun (atau admin). Penulisan aktivitas dan perubahan XP/streak dilakukan melalui RPC `submit_quiz_attempt` yang berjalan di database. Jangan menulis XP langsung dari browser.
 
 ## 4. Jalankan aplikasi
 

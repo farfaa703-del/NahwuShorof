@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { User } from "@supabase/supabase-js";
 import { logout } from "@/app/auth/actions";
 import { SoundToggle } from "@/components/sound-toggle";
+import { MobileNav } from "@/components/mobile-nav";
 
 export async function Header() {
   let user: User | null = null;
@@ -27,12 +28,13 @@ export async function Header() {
         </Link>
 
         <nav className="hidden items-center gap-6 text-sm font-semibold text-[#53645c] md:flex">
-          <Link className="hover:text-forest" href="/nahwu">Belajar Nahwu</Link>
-          <Link className="hover:text-forest" href="/sharaf">Belajar Sharaf</Link>
-          <Link className="hover:text-forest" href="/tashrif">Tabel Tashrif</Link>
+          <Link className="nav-link" href="/nahwu">Belajar Nahwu</Link>
+          <Link className="nav-link" href="/sharaf">Belajar Sharaf</Link>
+          <Link className="nav-link" href="/tashrif">Tabel Tashrif</Link>
         </nav>
 
         <div className="flex items-center gap-2">
+          <MobileNav />
           <SoundToggle />
           {user ? (
             <>

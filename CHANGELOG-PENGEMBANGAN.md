@@ -1,0 +1,28 @@
+# Catatan Pengembangan — Nahwu Sharaf Academy
+
+## Rilis pengembangan 1: Hybrid Learning Experience
+
+Arah visual: kombinasi pengalaman belajar bergamifikasi seperti Duolingo dan tampilan modern-premium yang lebih tenang.
+
+### Pembaruan antarmuka
+- Hero beranda diperbarui dengan hierarki judul, CTA, highlight, dan ringkasan fitur.
+- Peta perjalanan belajar dengan tab interaktif Nahwu dan Sharaf.
+- Kartu materi, panel statistik, dan CTA penutup diperbarui.
+- Dashboard siswa diperbarui dengan kartu XP, streak, aktivitas mingguan, pencapaian, jalur materi, dan riwayat latihan.
+- Navigasi mobile ditambahkan.
+- Animasi transisi, hover, dan progress bar ditambahkan dengan dukungan `prefers-reduced-motion`.
+
+### Pembaruan gamifikasi
+- Kolom XP, streak aktif, streak terpanjang, dan tanggal aktivitas terakhir ditambahkan melalui migrasi.
+- Tabel `daily_activity` menyimpan XP dan aktivitas per hari.
+- RPC `submit_quiz_attempt` tetap melakukan pemeriksaan jawaban di database.
+- XP hanya diberikan ketika skor terbaik siswa pada kuis yang sama meningkat: 10 XP per jawaban benar tambahan dan bonus 5 XP saat pertama kali memperoleh nilai sempurna.
+- Pengulangan kuis dengan skor sama atau lebih rendah tetap tercatat sebagai aktivitas, tetapi tidak menghasilkan XP tambahan.
+- Streak dihitung berdasarkan tanggal WIB (Asia/Jakarta).
+
+### File migrasi
+Jalankan `supabase/gamification.sql` satu kali melalui Supabase Dashboard → SQL Editor setelah skema MVP tersedia.
+
+### Catatan pengujian
+- Pemeriksaan sintaks TypeScript/TSX dilakukan pada seluruh file sumber.
+- Build Next.js dan pemeriksaan tipe penuh belum dapat dijalankan di lingkungan penyusunan ini karena instalasi dependensi npm tidak berhasil tersambung ke registry. Jalankan `npm install`, `npm run typecheck`, dan `npm run build` di komputer lokal sebelum deployment.

@@ -31,6 +31,7 @@ export function QuizForm({
   const [result, setResult] = useState<{
     score: number;
     total: number;
+    xpEarned: number;
   } | null>(null);
   const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
@@ -76,6 +77,7 @@ export function QuizForm({
           setResult({
             score: response.score,
             total: response.total,
+            xpEarned: response.xpEarned,
           });
         }
       } catch {
@@ -137,7 +139,7 @@ export function QuizForm({
           </p>
           <div className="mx-auto mt-5 inline-flex items-center gap-2 rounded-2xl bg-[#edf4ec] px-5 py-3 text-forest">
             <span className="text-xl">⚡</span>
-            <span className="text-left"><strong className="block text-xl">+{result.score * 10} XP</strong><span className="text-xs">XP pada sesi ini</span></span>
+            <span className="text-left"><strong className="block text-xl">+{result.xpEarned} XP</strong><span className="text-xs">{result.xpEarned > 0 ? "Poin baru berhasil dikumpulkan" : "Tingkatkan skor untuk memperoleh XP"}</span></span>
           </div>
 
           <p className="mt-3 text-sm font-semibold text-forest">
@@ -228,7 +230,7 @@ export function QuizForm({
           </div>
 
           <div className="rounded-full bg-[#edf4ec] px-3 py-2 text-xs font-bold text-forest">
-            ⚡ {answeredCount * 10} XP · {answeredCount}/{total} terjawab
+            ⚡ XP untuk peningkatan skor · {answeredCount}/{total} terjawab
           </div>
         </div>
 

@@ -48,6 +48,17 @@ export function Hero3DVisual() {
         <div className="hero-3d-chip hero-3d-chip-bottom">
           <span className="hero-chip-icon">✦</span> Nahwu · Sharaf
         </div>
+        <div className="hero-mascot-wrap" aria-hidden="true">
+          <span className="hero-mascot-speech">Siap belajar?</span>
+          <Image
+            src="/illustrations/mascot.svg"
+            alt=""
+            width={116}
+            height={116}
+            unoptimized
+            className="hero-mascot-image"
+          />
+        </div>
       </div>
       <div className="hero-3d-orbit hero-3d-orbit-one" aria-hidden="true" />
       <div className="hero-3d-orbit hero-3d-orbit-two" aria-hidden="true" />
