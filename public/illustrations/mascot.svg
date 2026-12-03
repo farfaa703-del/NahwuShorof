@@ -1,18 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
-  <ellipse cx="90" cy="160" rx="48" ry="10" fill="#173F32" opacity=".12"/>
+  <style>
+    @keyframes wing-flap-left { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-19deg); } }
+    @keyframes wing-flap-right { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(19deg); } }
+    @keyframes mascot-blink { 0%, 91%, 94%, 100% { transform: scaleY(1); } 92.5%, 93.5% { transform: scaleY(.08); } }
+    @keyframes mascot-sparkle { 0%,100% { opacity: .35; transform: scale(.75) rotate(0deg); } 50% { opacity: 1; transform: scale(1.12) rotate(14deg); } }
+    .wing-left { transform-box: fill-box; transform-origin: 100% 50%; animation: wing-flap-left 1.35s ease-in-out infinite; }
+    .wing-right { transform-box: fill-box; transform-origin: 0% 50%; animation: wing-flap-right 1.35s ease-in-out infinite; }
+    .owl-eyes { transform-box: fill-box; transform-origin: 50% 50%; animation: mascot-blink 5.4s ease-in-out infinite; }
+    .mascot-sparkle { transform-box: fill-box; transform-origin: center; animation: mascot-sparkle 2.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .wing-left, .wing-right, .owl-eyes, .mascot-sparkle { animation: none !important; } }
+  </style>
+  <ellipse cx="90" cy="162" rx="49" ry="9" fill="#173F32" opacity=".13"/>
+  <g class="mascot-sparkle" fill="#F2C35F">
+    <path d="M151 34c1.6 6.2 3.8 8.4 10 10-6.2 1.6-8.4 3.8-10 10-1.6-6.2-3.8-8.4-10-10 6.2-1.6 8.4-3.8 10-10Z"/>
+    <path d="M24 78c1-4.1 2.4-5.5 6.5-6.5-4.1-1-5.5-2.4-6.5-6.5-1 4.1-2.4 5.5-6.5 6.5 4.1 1 5.5 2.4 6.5 6.5Z" opacity=".85"/>
+  </g>
   <path d="M47 57 35 29c-2-5 3-9 8-6l30 17M133 57l12-28c2-5-3-9-8-6l-30 17" fill="#2D8A65" stroke="#176B52" stroke-width="5" stroke-linejoin="round"/>
+  <g class="wing-left">
+    <path d="M42 99c-15 0-25 10-23 23 2 11 12 18 26 14l13-15-16-22Z" fill="#27845F" stroke="#176B52" stroke-width="4" stroke-linejoin="round"/>
+    <path d="m31 119 13 5M34 110l12 5" stroke="#83C69B" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g class="wing-right">
+    <path d="M138 99c15 0 25 10 23 23-2 11-12 18-26 14l-13-15 16-22Z" fill="#27845F" stroke="#176B52" stroke-width="4" stroke-linejoin="round"/>
+    <path d="m149 119-13 5M146 110l-12 5" stroke="#83C69B" stroke-width="3" stroke-linecap="round"/>
+  </g>
   <path d="M37 94c0-34 23-59 53-59s53 25 53 59v27c0 25-23 38-53 38s-53-13-53-38V94Z" fill="#2D8A65" stroke="#176B52" stroke-width="5"/>
-  <path d="M45 112c-12 3-18 14-14 25 3 9 12 13 23 10M135 112c12 3 18 14 14 25-3 9-12 13-23 10" fill="#2D8A65" stroke="#176B52" stroke-width="5" stroke-linecap="round"/>
-  <ellipse cx="70" cy="87" rx="22" ry="25" fill="#FFFDF6"/>
-  <ellipse cx="110" cy="87" rx="22" ry="25" fill="#FFFDF6"/>
-  <circle cx="76" cy="91" r="8" fill="#18352D"/>
-  <circle cx="104" cy="91" r="8" fill="#18352D"/>
-  <circle cx="79" cy="87" r="2.5" fill="white"/>
-  <circle cx="107" cy="87" r="2.5" fill="white"/>
+  <path d="M53 127c8 14 21 21 37 21s29-7 37-21c-8-8-21-12-37-12s-29 4-37 12Z" fill="#EAF2D9" opacity=".95"/>
+  <g class="owl-eyes">
+    <ellipse cx="70" cy="87" rx="22" ry="25" fill="#FFFDF6"/>
+    <ellipse cx="110" cy="87" rx="22" ry="25" fill="#FFFDF6"/>
+    <circle cx="76" cy="91" r="8" fill="#18352D"/>
+    <circle cx="104" cy="91" r="8" fill="#18352D"/>
+    <circle cx="79" cy="87" r="2.5" fill="white"/>
+    <circle cx="107" cy="87" r="2.5" fill="white"/>
+  </g>
   <path d="m90 103-10 12c-2 3 0 7 4 7h12c4 0 6-4 4-7l-10-12Z" fill="#F2C35F" stroke="#C28B35" stroke-width="3" stroke-linejoin="round"/>
   <path d="M75 133c8 7 22 7 30 0" stroke="#174D3D" stroke-width="4" stroke-linecap="round"/>
   <circle cx="53" cy="111" r="6" fill="#F5B7A4" opacity=".85"/>
   <circle cx="127" cy="111" r="6" fill="#F5B7A4" opacity=".85"/>
   <path d="M62 153c-3 8-1 13 7 13h9M118 153c3 8 1 13-7 13h-9" stroke="#C28B35" stroke-width="5" stroke-linecap="round"/>
-  <path d="M145 43c7-9 15-10 22-7-1 9-6 16-17 18" fill="#F2C35F"/>
 </svg>

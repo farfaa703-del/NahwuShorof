@@ -16,6 +16,7 @@ import {
 import { createClient } from "@/lib/supabase/server";
 import { repairMojibake } from "@/lib/text";
 import { DashboardWeek, type ActivityDay } from "@/components/dashboard-week";
+import { StreakCompanion } from "@/components/streak-companion";
 
 function jakartaDateKey(date: Date) {
   const parts = new Intl.DateTimeFormat("en-CA", {
@@ -104,7 +105,7 @@ export default async function DashboardPage() {
           <span className="dashboard-stat-caption">Poin belajar</span>
         </div>
         <div className="dashboard-stat-card">
-          <span className="dashboard-stat-icon dashboard-stat-icon-orange"><Flame size={20} /></span>
+          <span className="dashboard-stat-icon dashboard-stat-icon-orange streak-icon-shell"><Flame className="streak-flame-motion" size={20} fill="currentColor" /></span>
           <div><p className="text-2xl font-black tracking-tight text-ink">{currentStreak}</p><p className="text-xs font-semibold text-[#7b887f]">Streak saat ini</p></div>
           <span className="dashboard-stat-caption">Hari beruntun</span>
         </div>
@@ -119,6 +120,8 @@ export default async function DashboardPage() {
           <span className="dashboard-stat-caption">10 latihan terakhir</span>
         </div>
       </div>
+
+      <StreakCompanion currentStreak={currentStreak} longestStreak={longestStreak} todayXp={todayXp} days={days} />
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[1.15fr_.85fr]">
         <DashboardWeek days={days} todayXp={todayXp} />
