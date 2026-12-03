@@ -23,20 +23,23 @@ export function MobileNav() {
         aria-controls="mobile-site-menu"
         onClick={() => setOpen((value) => !value)}
       >
-        {open ? <X size={19} /> : <Menu size={19} />}
+        {open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
       </button>
-      {open && (
-        <div id="mobile-site-menu" className="mobile-site-menu">
-          <div className="mb-2 flex items-center gap-2 border-b border-[#edf0e9] px-3 pb-3 text-xs font-extrabold uppercase tracking-[.14em] text-[#89958c]">
-            <BookOpen size={14} /> Menu pembelajaran
-          </div>
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="mobile-site-link">
-              {link.label}
-            </Link>
-          ))}
+      <nav
+        id="mobile-site-menu"
+        className="mobile-site-menu"
+        aria-label="Navigasi seluler"
+        hidden={!open}
+      >
+        <div className="mb-2 flex items-center gap-2 border-b border-[#edf0e9] px-3 pb-3 text-xs font-extrabold uppercase tracking-[.14em] text-[#89958c]">
+          <BookOpen size={14} aria-hidden="true" /> Menu pembelajaran
         </div>
-      )}
+        {links.map((link) => (
+          <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="mobile-site-link">
+            {link.label}
+          </Link>
+        ))}
+      </nav>
     </div>
   );
 }

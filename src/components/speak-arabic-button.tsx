@@ -1,66 +1,170 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 
-export function SpeakArabicButton({ text }: { text: string }) {
+type SpeakArabicButtonProps = {
+  text: string;
+  lang?: string;
+  rate?: number;
+  label?: string;
+};
+
+// Keep only one speech utterance active across all buttons on the page.
+let activeSpeechStop: (() => void) | null = null;
+
+export function SpeakArabicButton({
+  text,
+  lang = "ar-SA",
+  rate = 0.82,
+  label = "Dengarkan pelafalan bahasa Arab",
+}: SpeakArabicButtonProps) {
+  const [supported, setSupported] = useState(false);
   const [speaking, setSpeaking] = useState(false);
-  const [supported, setSupported] = useState(true);
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [status, setStatus] = useState("");
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const stopRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
-    setSupported(
-      typeof window !== "undefined" &&
-      "speechSynthesis" in window &&
-      "SpeechSynthesisUtterance" in window
-    );
+    if (
+      typeof window === "undefined" ||
+      !("speechSynthesis" in window) ||
+      !("SpeechSynthesisUtterance" in window)
+    ) {
+      setSupported(false);
+      setStatus("Browser ini belum mendukung fitur pelafalan otomatis.");
+      return;
+    }
+
+    const synthesis = window.speechSynthesis;
+    setSupported(true);
+
+    const loadVoices = () => setVoices(synthesis.getVoices());
+    loadVoices();
+    synthesis.addEventListener("voiceschanged", loadVoices);
 
     return () => {
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      synthesis.removeEventListener("voiceschanged", loadVoices);
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      // Stop only the utterance owned by this component when it unmounts.
+      stopRef.current?.();
     };
   }, []);
 
   function handleSpeak() {
     if (!supported || typeof window === "undefined") return;
 
+    const synthesis = window.speechSynthesis;
+
     if (speaking) {
-      window.speechSynthesis.cancel();
-      setSpeaking(false);
+      stopRef.current?.();
       return;
     }
 
-    window.speechSynthesis.cancel();
+    // Avoid overlapping speech when several lesson/quiz buttons are present.
+    activeSpeechStop?.();
+    synthesis.cancel();
+
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "ar-SA";
-    utterance.rate = 0.82;
+    utterance.lang = lang;
+    utterance.rate = rate;
     utterance.pitch = 1;
 
-    const arabicVoice = window.speechSynthesis
-      .getVoices()
-      .find((voice) => voice.lang.toLowerCase().startsWith("ar"));
+    const availableVoices = voices.length ? voices : synthesis.getVoices();
+    const languageCode = lang.toLowerCase().split("-")[0];
+    const selectedVoice =
+      availableVoices.find(
+        (voice) => voice.lang.toLowerCase() === lang.toLowerCase()
+      ) ??
+      availableVoices.find((voice) =>
+        voice.lang.toLowerCase().startsWith(languageCode)
+      );
 
-    if (arabicVoice) utterance.voice = arabicVoice;
-    utterance.onend = () => setSpeaking(false);
-    utterance.onerror = () => setSpeaking(false);
+    if (selectedVoice) utterance.voice = selectedVoice;
+
+    const stopThisUtterance = () => {
+      if (utteranceRef.current !== utterance) return;
+
+      synthesis.cancel();
+      utteranceRef.current = null;
+      stopRef.current = null;
+      if (activeSpeechStop === stopThisUtterance) activeSpeechStop = null;
+      setSpeaking(false);
+      setStatus("Pelafalan dihentikan.");
+    };
+
+    utteranceRef.current = utterance;
+    stopRef.current = stopThisUtterance;
+    activeSpeechStop = stopThisUtterance;
+
+    utterance.onstart = () => {
+      setSpeaking(true);
+      setStatus("Pelafalan sedang diputar.");
+    };
+
+    utterance.onend = () => {
+      if (utteranceRef.current !== utterance) return;
+      utteranceRef.current = null;
+      stopRef.current = null;
+      if (activeSpeechStop === stopThisUtterance) activeSpeechStop = null;
+      setSpeaking(false);
+      setStatus("Pelafalan selesai.");
+    };
+
+    utterance.onerror = (event) => {
+      if (utteranceRef.current !== utterance) return;
+      utteranceRef.current = null;
+      stopRef.current = null;
+      if (activeSpeechStop === stopThisUtterance) activeSpeechStop = null;
+      setSpeaking(false);
+      setStatus(
+        event.error === "canceled"
+          ? "Pelafalan dihentikan."
+          : "Audio tidak dapat diputar. Periksa dukungan suara pada perangkat Anda."
+      );
+    };
 
     setSpeaking(true);
-    window.speechSynthesis.speak(utterance);
+    setStatus("Menyiapkan pelafalan.");
+    try {
+      synthesis.speak(utterance);
+    } catch {
+      utteranceRef.current = null;
+      stopRef.current = null;
+      if (activeSpeechStop === stopThisUtterance) activeSpeechStop = null;
+      setSpeaking(false);
+      setStatus("Audio tidak dapat diputar pada perangkat ini.");
+    }
   }
 
-  if (!supported) return null;
-
   return (
-    <button
-      type="button"
-      onClick={handleSpeak}
-      className="speak-arabic-button"
-      aria-label={speaking ? "Hentikan pelafalan" : "Dengarkan pelafalan bahasa Arab"}
-      aria-pressed={speaking}
-      title={speaking ? "Hentikan audio" : "Dengarkan pelafalan (suara perangkat)"}
-    >
-      {speaking ? <VolumeX size={17} /> : <Volume2 size={17} />}
-      <span>{speaking ? "Hentikan" : "Dengarkan"}</span>
-    </button>
+    <div className="inline-flex items-center gap-2">
+      <button
+        type="button"
+        onClick={handleSpeak}
+        disabled={!supported}
+        className="speak-arabic-button"
+        aria-label={speaking ? `Hentikan: ${label}` : label}
+        aria-pressed={speaking}
+        title={
+          !supported
+            ? "Browser belum mendukung pelafalan otomatis"
+            : speaking
+              ? "Hentikan audio"
+              : "Dengarkan pelafalan menggunakan suara perangkat"
+        }
+      >
+        {speaking ? <VolumeX size={17} aria-hidden="true" /> : <Volume2 size={17} aria-hidden="true" />}
+        <span>{speaking ? "Hentikan" : "Dengarkan"}</span>
+      </button>
+      <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {status}
+      </span>
+    </div>
   );
 }

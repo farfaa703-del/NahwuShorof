@@ -8,11 +8,11 @@ export function Footer() {
           <p className="font-bold text-ink">Nahwu Sharaf Academy</p>
           <p className="mt-1">Belajar kaidah Bahasa Arab secara bertahap dan terarah.</p>
         </div>
-        <div className="flex gap-5 font-semibold">
+        <nav aria-label="Navigasi footer" className="flex gap-5 font-semibold">
           <Link href="/nahwu">Nahwu</Link>
           <Link href="/sharaf">Sharaf</Link>
           <Link href="/tashrif">Tashrif</Link>
-        </div>
+        </nav>
         <p>© {new Date().getFullYear()} Nahwu Sharaf Academy</p>
       </div>
     </footer>

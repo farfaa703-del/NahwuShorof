@@ -29,15 +29,16 @@ export function Hero3DVisual() {
       onPointerLeave={resetPointer}
       aria-label="Ilustrasi buku pembelajaran Nahwu dan Sharaf"
     >
-      <div className="hero-3d-glow" />
-      <div className="hero-3d-card">
+      <div className="hero-3d-glow" aria-hidden="true" />
+      <div className="hero-3d-card" aria-hidden="true">
         <Image
           src="/illustrations/hero-book.svg"
-          alt="Ilustrasi buku terbuka untuk belajar bahasa Arab"
+          alt=""
           width={760}
           height={620}
           priority
           unoptimized
+          sizes="(max-width: 767px) 92vw, 590px"
           className="hero-book-image"
         />
         <div className="hero-3d-letter hero-3d-letter-one" aria-hidden="true">نَ</div>

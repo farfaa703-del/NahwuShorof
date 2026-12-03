@@ -33,15 +33,48 @@ export function InteractionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleSound = useCallback(() => {
-    setSoundEnabled((current) => {
-      const next = !current;
-      try {
-        window.localStorage.setItem(STORAGE_KEY, String(next));
-      } catch {
-        // Sound remains usable for the current session if storage is unavailable.
+    const next = !soundEnabled;
+    setSoundEnabled(next);
+
+    try {
+      window.localStorage.setItem(STORAGE_KEY, String(next));
+    } catch {
+      // Preferensi tetap berlaku selama sesi ini jika storage tidak tersedia.
+    }
+
+    // AudioContext dibuat/dilanjutkan hanya setelah klik pengguna (user gesture).
+    try {
+      const AudioContextConstructor = window.AudioContext;
+      if (!AudioContextConstructor) return;
+
+      const context =
+        audioContextRef.current ?? new AudioContextConstructor();
+      audioContextRef.current = context;
+
+      if (next && context.state === "suspended") {
+        void context.resume().catch(() => {
+          // Browser dapat menolak audio; fitur belajar tetap berjalan.
+        });
+      } else if (!next && context.state === "running") {
+        void context.suspend().catch(() => {
+          // Tombol mute tetap mengubah preferensi meski suspend gagal.
+        });
       }
-      return next;
-    });
+    } catch {
+      // Audio adalah fitur tambahan dan tidak boleh menghambat pembelajaran.
+    }
+  }, [soundEnabled]);
+
+  useEffect(() => {
+    return () => {
+      const context = audioContextRef.current;
+      audioContextRef.current = null;
+      if (context && context.state !== "closed") {
+        void context.close().catch(() => {
+          // Ignore cleanup errors during navigation/unmount.
+        });
+      }
+    };
   }, []);
 
   const playSound = useCallback(
@@ -57,7 +90,9 @@ export function InteractionProvider({ children }: { children: ReactNode }) {
         audioContextRef.current = context;
 
         if (context.state === "suspended") {
-          void context.resume();
+          void context.resume().catch(() => {
+            // Browser may require another explicit user interaction.
+          });
         }
 
         const patterns: Record<SoundCue, Array<{ frequency: number; start: number; duration: number; type?: OscillatorType }>> = {

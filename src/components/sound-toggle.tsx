@@ -11,12 +11,12 @@ export function SoundToggle() {
       type="button"
       onClick={toggleSound}
       aria-pressed={soundEnabled}
-      aria-label={soundEnabled ? "Matikan efek suara" : "Aktifkan efek suara"}
-      title={soundEnabled ? "Matikan efek suara" : "Aktifkan efek suara"}
+      aria-label={soundEnabled ? "Matikan efek suara antarmuka" : "Aktifkan efek suara antarmuka"}
+      title={soundEnabled ? "Matikan efek suara antarmuka" : "Aktifkan efek suara antarmuka"}
       className="sound-toggle"
     >
-      {soundEnabled ? <Volume2 size={17} /> : <VolumeX size={17} />}
-      <span className="hidden sm:inline">{soundEnabled ? "Suara aktif" : "Suara mati"}</span>
+      {soundEnabled ? <Volume2 size={17} aria-hidden="true" /> : <VolumeX size={17} aria-hidden="true" />}
+      <span className="hidden sm:inline">{soundEnabled ? "Efek suara aktif" : "Efek suara mati"}</span>
     </button>
   );
 }

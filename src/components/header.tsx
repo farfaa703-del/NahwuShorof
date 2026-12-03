@@ -27,7 +27,7 @@ export async function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 text-sm font-semibold text-[#53645c] md:flex">
+        <nav aria-label="Navigasi utama" className="hidden items-center gap-6 text-sm font-semibold text-[#53645c] md:flex">
           <Link className="nav-link" href="/nahwu">Belajar Nahwu</Link>
           <Link className="nav-link" href="/sharaf">Belajar Sharaf</Link>
           <Link className="nav-link" href="/tashrif">Tabel Tashrif</Link>

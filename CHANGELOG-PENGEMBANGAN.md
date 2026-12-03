@@ -26,3 +26,13 @@ Jalankan `supabase/gamification.sql` satu kali melalui Supabase Dashboard → SQ
 ### Catatan pengujian
 - Pemeriksaan sintaks TypeScript/TSX dilakukan pada seluruh file sumber.
 - Build Next.js dan pemeriksaan tipe penuh belum dapat dijalankan di lingkungan penyusunan ini karena instalasi dependensi npm tidak berhasil tersambung ke registry. Jalankan `npm install`, `npm run typecheck`, dan `npm run build` di komputer lokal sebelum deployment.
+
+
+## Multimedia & Aksesibilitas — 3 Desember 2026
+
+- Memperkuat tombol pelafalan Arab dengan pemuatan voice asynchronous, status screen reader, dan pengendalian satu pemutaran aktif.
+- Memperjelas kontrol mute/unmute efek suara serta aktivasi AudioContext melalui interaksi pengguna.
+- Menambahkan skip link, landmark navigasi, dan indikator fokus keyboard.
+- Menambahkan kartu pola Tashrif dengan efek 3D CSS yang ringan dan dukungan reduced motion.
+- Menambahkan tombol pelafalan per baris pada tabel Tashrif serta struktur tabel yang lebih semantik.
+- Tidak menambahkan dependency baru dan tidak mengubah database Supabase.

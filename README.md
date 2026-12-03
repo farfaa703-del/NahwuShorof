@@ -15,6 +15,14 @@ Aplikasi full-stack pembelajaran Nahwu dan Sharaf dasar berbasis Next.js dan Sup
 - PostgreSQL dan Row Level Security (RLS) melalui Supabase.
 - Animasi CSS yang menghormati pengaturan reduced motion dan navigasi khusus perangkat mobile.
 
+## Pengembangan Multimedia & Aksesibilitas
+
+Versi ZIP ini juga menyertakan peningkatan multimedia dan aksesibilitas. Baca [`MULAI-DI-SINI-MULTIMEDIA.md`](./MULAI-DI-SINI-MULTIMEDIA.md) untuk panduan pemasangan dan deployment yang lebih sederhana.
+
+Peningkatan meliputi pelafalan Arab melalui Web Speech API, kontrol efek suara yang mengikuti user gesture, navigasi keyboard, skip link, kartu Tashrif dengan efek 3D CSS, dan tombol pelafalan per baris tabel. Tidak ada dependency tambahan atau perubahan skema database Supabase.
+
+Catatan: suara pelafalan menggunakan voice yang tersedia pada perangkat/browser. Untuk ketepatan pengucapan materi resmi, gunakan rekaman pengajar jika tersedia. Tidak ada audio autoplay dan file rekaman MP3 belum disertakan.
+
 ## Teknologi
 
 - Next.js 15 App Router

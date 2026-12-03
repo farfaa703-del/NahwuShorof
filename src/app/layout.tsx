@@ -16,9 +16,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="id">
       <body>
+        <a href="#main-content" className="skip-link">
+          Lewati ke konten utama
+        </a>
         <InteractionProvider>
           <Header />
-          <main className="min-h-[72vh]">{children}</main>
+          <main id="main-content" tabIndex={-1} className="min-h-[72vh]">
+            {children}
+          </main>
           <Footer />
         </InteractionProvider>
       </body>
