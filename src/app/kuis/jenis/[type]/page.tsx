@@ -51,9 +51,10 @@ export default async function QuizModePage({ params }: { params: Promise<{ type:
   const questions = lessons.flatMap((lesson) => {
     const databaseQuiz = firstQuizByLesson.get(lesson.id);
     const localQuiz = getLocalQuizBySlug(lesson.slug);
-    const sourceQuestions = databaseQuiz?.questions?.length >= 10
-      ? databaseQuiz.questions
-      : localQuiz?.questions ?? databaseQuiz?.questions ?? [];
+    const databaseQuestions = databaseQuiz?.questions ?? [];
+    const sourceQuestions = databaseQuestions.length >= 10
+      ? databaseQuestions
+      : localQuiz?.questions ?? databaseQuestions;
     return sourceQuestions.filter((question) => (question.type ?? "multiple_choice") === type);
   });
 
