@@ -23,18 +23,24 @@ function isQuizQuestion(value: unknown): value is QuizQuestion {
   if (!isRecord(value)) return false;
   const options = value.options;
   const answer = value.answer;
+  const allowedTypes = ["multiple_choice", "true_false", "matching", "word_order", "harakat", "pattern"];
+  const type = typeof value.type === "string" ? value.type : "multiple_choice";
+  const expectedOptions = type === "true_false" ? 2 : 4;
 
   return (
     typeof value.question === "string" &&
     value.question.trim().length > 0 &&
+    allowedTypes.includes(type) &&
     Array.isArray(options) &&
-    options.length === 4 &&
+    options.length === expectedOptions &&
     options.every((option: unknown) => typeof option === "string" && option.trim().length > 0) &&
     typeof answer === "number" &&
     Number.isInteger(answer) &&
     answer >= 0 &&
-    answer <= 3 &&
-    (value.explanation === undefined || typeof value.explanation === "string")
+    answer < expectedOptions &&
+    (value.explanation === undefined || typeof value.explanation === "string") &&
+    (type !== "matching" || (typeof value.prompt === "string" && value.prompt.trim().length > 0)) &&
+    (type !== "word_order" || (typeof value.correctText === "string" && Array.isArray(value.tokens) && value.tokens.length > 0 && value.tokens.every((token: unknown) => typeof token === "string")))
   );
 }
 
@@ -57,7 +63,7 @@ function parseQuiz(formData: FormData) {
 
   const questions: unknown[] = repairDatabaseText(parsedQuestions);
   if (!questions.every(isQuizQuestion)) {
-    throw new Error("Setiap soal harus memiliki pertanyaan, empat opsi, dan satu jawaban benar.");
+    throw new Error("Setiap soal harus memiliki pertanyaan, opsi sesuai jenis kuis, dan satu jawaban benar. Soal menjodohkan membutuhkan istilah; soal susun kata membutuhkan token dan susunan benar.");
   }
 
   return { title, lesson_id: lessonId, published, questions: questions as QuizQuestion[] };

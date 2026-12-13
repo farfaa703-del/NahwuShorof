@@ -8,6 +8,7 @@ const links = [
   { href: "/nahwu", label: "Belajar Nahwu" },
   { href: "/sharaf", label: "Belajar Sharaf" },
   { href: "/tashrif", label: "Tabel Tashrif" },
+  { href: "/kuis", label: "Pusat Kuis Interaktif" },
 ];
 
 export function MobileNav() {

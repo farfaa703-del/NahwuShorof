@@ -36,3 +36,15 @@ Jalankan `supabase/gamification.sql` satu kali melalui Supabase Dashboard → SQ
 - Menambahkan kartu pola Tashrif dengan efek 3D CSS yang ringan dan dukungan reduced motion.
 - Menambahkan tombol pelafalan per baris pada tabel Tashrif serta struktur tabel yang lebih semantik.
 - Tidak menambahkan dependency baru dan tidak mengubah database Supabase.
+
+
+## Pengembangan Kurikulum Interaktif
+
+- Penambahan katalog 20 bab Nahwu dan 15 bab Sharaf.
+- Penambahan 10 soal pada setiap materi (350 soal total) dengan enam tipe kuis.
+- Penambahan halaman Pusat Kuis di `/kuis`.
+- Penambahan mode Susun Kata, Menjodohkan, Benar/Salah, Pilihan Ganda, Tebak Harakat, dan Tebak Pola.
+- Penambahan Tashrif Istilahi enam bab pada halaman `/tashrif`, berdampingan dengan Tashrif Lughawi.
+- Pembaruan palet warna menjadi teal, royal blue, amber, sand beige, dan navy.
+- Penambahan kurikulum lokal sebagai fallback pratinjau sebelum Supabase dikonfigurasi.
+- Migrasi database tersedia pada `supabase/expanded-curriculum.sql`.

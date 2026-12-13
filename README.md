@@ -6,14 +6,28 @@ Aplikasi full-stack pembelajaran Nahwu dan Sharaf dasar berbasis Next.js dan Sup
 
 - Halaman publik untuk materi Nahwu dan Sharaf.
 - Detail materi dengan dukungan teks Arab RTL.
-- Tabel pengantar tashrif lughawi 14 dhamir.
+- Tabel Tashrif Lughawi 14 dhamir dan Tashrif Istilahi enam bab.
 - Registrasi, login, dan logout menggunakan Supabase Auth.
 - Dashboard siswa dengan ringkasan XP, streak, target harian, aktivitas 7 hari, pencapaian, dan riwayat latihan.
 - Peta jalur belajar Nahwu dan Sharaf dengan pemilih jalur interaktif.
-- Kuis pilihan ganda dengan pemeriksaan jawaban di server dan reward XP.
-- Dashboard admin untuk membuat, mengedit, menghapus, dan menerbitkan materi serta kuis.
+- Pusat kuis dengan enam tipe latihan dan pemeriksaan jawaban melalui database untuk pengguna yang login.
+- Dashboard admin untuk membuat, mengedit, menghapus, dan menerbitkan materi serta kuis dengan enam tipe pertanyaan.
 - PostgreSQL dan Row Level Security (RLS) melalui Supabase.
 - Animasi CSS yang menghormati pengaturan reduced motion dan navigasi khusus perangkat mobile.
+
+## Kurikulum Interaktif (35 Bab)
+
+Project ini juga menyediakan kurikulum tambahan yang berisi:
+- 20 bab Nahwu dan 15 bab Sharaf.
+- 10 soal per materi (total 350 soal).
+- Palet visual: Teal `#0D9488`, Royal Blue `#2563EB`, Amber `#F59E0B`, Sand Beige `#FDFBF7`, dan Deep Navy `#0B1F3A`.
+- Enam format latihan: pilihan ganda, benar/salah, menjodohkan, susun kata, tebak harakat, dan tebak pola.
+- Pusat kuis di halaman `/kuis`.
+- Tashrif Lughawi 14 dhamir dan Tashrif Istilahi dengan enam bab tsulatsi mujarrad.
+
+Untuk mengisi database Supabase, jalankan file `supabase/expanded-curriculum.sql` setelah `schema.sql`, `seed-content.sql`, dan `gamification.sql`. Migrasi ini memperbarui kuis pertama pada setiap materi yang sudah ada dan mempertahankan riwayat pengerjaan kuis.
+
+Jika Supabase belum dikonfigurasi, halaman materi dan kuis tetap dapat dipratinjau dari data lokal. Nilai dapat dihitung di browser, tetapi XP, streak, dan riwayat akun belum disimpan sampai Supabase dihubungkan.
 
 ## Pengembangan Multimedia & Aksesibilitas
 
@@ -63,6 +77,7 @@ Jangan memasukkan `service_role` key ke variabel `NEXT_PUBLIC_*` atau ke source 
 5. Periksa tabel `profiles`, `lessons`, `quizzes`, dan `quiz_attempts`.
 6. Jalankan `supabase/seed-content.sql` untuk menambahkan materi dan kuis contoh.
 7. Jalankan `supabase/gamification.sql` untuk mengaktifkan XP, streak, dan aktivitas harian. Migrasi ini bersifat aditif dan aman dijalankan satu kali pada project yang sudah memiliki skema MVP.
+8. Jalankan `supabase/expanded-curriculum.sql` untuk memasukkan 20 bab Nahwu, 15 bab Sharaf, dan 350 soal. Migrasi ini memperbarui kuis pertama tiap materi dan mempertahankan catatan pengerjaan lama.
 
 `schema.sql` membuat tabel inti, trigger profil otomatis, policy RLS, empat materi contoh, dan dua kuis contoh. `gamification.sql` menambahkan tabel aktivitas serta fungsi XP dan streak.
 
@@ -145,13 +160,16 @@ src/
     data.ts           # query materi
     supabase/         # Supabase client
 supabase/
-  schema.sql          # skema database, RLS, seed data
+  schema.sql          # skema database dan RLS
+  seed-content.sql    # data contoh awal
+  gamification.sql    # XP, streak, dan aktivitas harian
+  expanded-curriculum.sql # 35 materi dan 350 soal
 ```
 
 ## Catatan pengembangan
 
 - Konten contoh merupakan materi pengantar dan perlu ditinjau oleh pengajar Bahasa Arab sebelum digunakan sebagai bahan ajar resmi.
 - Tabel tashrif yang disediakan adalah ilustrasi pola pengantar. Validasi bentuk kata, terutama fi'il mu'tal dan variasi wazan, sebelum digunakan untuk penilaian.
-- Panel admin menyediakan CRUD kuis dengan empat opsi jawaban per soal. Kunci jawaban dinilai melalui fungsi database agar siswa tidak dapat mengirim skor buatan dari browser.
+- Panel admin mendukung pilihan ganda, benar/salah, menjodohkan, susun kata, tebak harakat, dan tebak pola. Kunci jawaban untuk kuis tersimpan dinilai melalui fungsi database.
 - Fitur pembayaran, kelas berbayar, sertifikat, dan forum belum termasuk dalam versi awal.
 - RLS wajib tetap aktif. Jangan menaruh Supabase service role key di browser.

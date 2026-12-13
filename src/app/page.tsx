@@ -39,10 +39,11 @@ export default async function HomePage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/nahwu" className="btn-primary hero-cta">Mulai perjalanan <ArrowRight size={17} /></Link>
               <Link href="/register" className="btn-secondary hero-secondary"><GraduationCap size={17} /> Buat akun gratis</Link>
+              <Link href="/kuis" className="btn-secondary hero-secondary"><Brain size={17} /> Coba pusat kuis</Link>
             </div>
             <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-[#718078]">
               <span className="inline-flex items-center gap-2"><BookOpenCheck size={16} className="text-forest" /> Materi bertahap</span>
-              <span className="inline-flex items-center gap-2"><Brain size={16} className="text-forest" /> Kuis interaktif</span>
+              <span className="inline-flex items-center gap-2"><Brain size={16} className="text-forest" /> 6 tipe kuis interaktif</span>
               <span className="inline-flex items-center gap-2"><Languages size={16} className="text-forest" /> Contoh berharakat</span>
             </div>
           </div>

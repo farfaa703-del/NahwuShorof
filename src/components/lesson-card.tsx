@@ -27,7 +27,7 @@ export function LessonCard({ lesson }: { lesson: Lesson }) {
       </div>
       <div className="flex flex-1 flex-col p-5">
       <div className="mb-4 flex items-center justify-between">
-        <span className={`rounded-full px-3 py-1 text-xs font-bold ${isNahwu ? "bg-[#e8f1e8] text-forest" : "bg-[#f5eddd] text-[#906b2f]"}`}>
+        <span className={`rounded-full px-3 py-1 text-xs font-bold ${isNahwu ? "bg-[#e8f1e8] text-forest" : "bg-[#f5eddd] text-[#A66D08]"}`}>
           {isNahwu ? "NAHWU" : "SHARAF"}
         </span>
         <BookOpen size={18} className="text-[#8b9b90]" />

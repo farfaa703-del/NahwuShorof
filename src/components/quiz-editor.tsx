@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
-import type { QuizQuestion } from "@/lib/types";
+import type { QuizQuestion, QuizQuestionType } from "@/lib/types";
 import { repairDatabaseText, repairMojibake } from "@/lib/text";
 
 type LessonOption = { id: string; title: string; subject: string };
@@ -17,11 +17,21 @@ type Props = {
 };
 
 const blankQuestion = (): QuizQuestion => ({
+  type: "multiple_choice",
   question: "",
   options: ["", "", "", ""],
   answer: 0,
   explanation: ""
 });
+
+const questionTypes: Array<{ value: QuizQuestionType; label: string }> = [
+  { value: "multiple_choice", label: "Pilihan ganda" },
+  { value: "true_false", label: "Benar atau salah" },
+  { value: "matching", label: "Menjodohkan" },
+  { value: "word_order", label: "Susun kata" },
+  { value: "harakat", label: "Tebak harakat" },
+  { value: "pattern", label: "Tebak pola" },
+];
 
 export function QuizEditor({
   action, lessons, initialTitle = "", initialLessonId = "", initialPublished = true,
@@ -44,6 +54,19 @@ export function QuizEditor({
     }));
   }
 
+  function updateType(questionIndex: number, type: QuizQuestionType) {
+    setQuestions((current) => current.map((question, i) => {
+      if (i !== questionIndex) return question;
+      const optionCount = type === "true_false" ? 2 : 4;
+      const options = Array.from({ length: optionCount }, (_, optionIndex) => question.options[optionIndex] ?? "");
+      if (type === "true_false") {
+        options[0] = "Benar";
+        options[1] = "Salah";
+      }
+      return { ...question, type, options, answer: 0, ...(type === "word_order" ? { tokens: question.tokens ?? [], correctText: question.correctText ?? "" } : {}), ...(type === "matching" ? { prompt: question.prompt ?? "" } : {}) };
+    }));
+  }
+
   return (
     <form action={action} className="space-y-6">
       {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
@@ -58,7 +81,7 @@ export function QuizEditor({
           </select>
         </label>
         <label className="flex items-center gap-3 self-end pb-3 text-sm font-bold text-ink">
-          <input type="checkbox" name="published" defaultChecked={initialPublished} className="h-4 w-4 accent-[#176b52]" />
+          <input type="checkbox" name="published" defaultChecked={initialPublished} className="h-4 w-4 accent-[#0D9488]" />
           Publikasikan kuis
         </label>
       </div>
@@ -71,13 +94,29 @@ export function QuizEditor({
             <h2 className="font-extrabold text-ink">Pertanyaan {index + 1}</h2>
             {questions.length > 1 && <button type="button" onClick={() => setQuestions((current) => current.filter((_, i) => i !== index))} className="inline-flex items-center gap-1 text-xs font-bold text-red-600"><Trash2 size={14} /> Hapus</button>}
           </div>
+          <label className="block text-sm font-bold text-ink">Jenis kuis
+            <select className="field mt-2" value={question.type ?? "multiple_choice"} onChange={(event) => updateType(index, event.target.value as QuizQuestionType)}>
+              {questionTypes.map((type) => <option key={type.value} value={type.value}>{type.label}</option>)}
+            </select>
+          </label>
           <label className="block text-sm font-bold text-ink">Teks pertanyaan
             <textarea className="field mt-2 min-h-20" required value={question.question} onChange={(event) => updateQuestion(index, { question: event.target.value })} placeholder="Tulis pertanyaan..." />
           </label>
+          {question.type === "matching" && <label className="block text-sm font-bold text-ink">Istilah yang harus dijodohkan
+            <input className="field mt-2" required value={question.prompt ?? ""} onChange={(event) => updateQuestion(index, { prompt: event.target.value })} placeholder="Contoh: Mubtada" />
+          </label>}
+          {question.type === "word_order" && <div className="grid gap-3 md:grid-cols-2">
+            <label className="block text-sm font-bold text-ink">Token kata (pisahkan dengan spasi)
+              <input className="field mt-2" required value={(question.tokens ?? []).join(" ")} onChange={(event) => updateQuestion(index, { tokens: event.target.value.split(/\s+/).filter(Boolean) })} placeholder="الطَّالِبُ يَقْرَأُ الْكِتَابَ" />
+            </label>
+            <label className="block text-sm font-bold text-ink">Susunan jawaban benar
+              <input className="field mt-2" required value={question.correctText ?? ""} onChange={(event) => updateQuestion(index, { correctText: event.target.value })} placeholder="Susunan kata yang benar" />
+            </label>
+          </div>}
           <div className="grid gap-3 md:grid-cols-2">
             {question.options.map((option, optionIndex) => (
               <label key={optionIndex} className="block text-sm font-semibold text-ink">
-                Opsi {String.fromCharCode(65 + optionIndex)}
+                {question.type === "true_false" ? `Pilihan ${optionIndex + 1}` : `Opsi ${String.fromCharCode(65 + optionIndex)}`}
                 <input className="field mt-2" required value={option} onChange={(event) => updateOption(index, optionIndex, event.target.value)} placeholder={`Jawaban ${String.fromCharCode(65 + optionIndex)}`} />
               </label>
             ))}
@@ -85,7 +124,7 @@ export function QuizEditor({
           <div className="grid gap-4 md:grid-cols-2">
             <label className="block text-sm font-bold text-ink">Jawaban benar
               <select className="field mt-2" value={question.answer} onChange={(event) => updateQuestion(index, { answer: Number(event.target.value) })}>
-                {question.options.map((_, optionIndex) => <option key={optionIndex} value={optionIndex}>Opsi {String.fromCharCode(65 + optionIndex)}</option>)}
+                {question.options.map((option, optionIndex) => <option key={optionIndex} value={optionIndex}>{question.type === "true_false" ? option : `Opsi ${String.fromCharCode(65 + optionIndex)}`}</option>)}
               </select>
             </label>
             <label className="block text-sm font-bold text-ink">Pembahasan (opsional)

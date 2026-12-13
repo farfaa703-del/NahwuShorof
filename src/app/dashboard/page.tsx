@@ -155,7 +155,7 @@ export default async function DashboardPage() {
         <section className="surface p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div><p className="section-kicker"><BookOpenCheck size={14} /> Perjalanan belajarmu</p><h2 className="mt-2 text-xl font-black text-ink">Pilih materi berikutnya</h2></div>
-            <span className="rounded-full bg-[#edf4ec] px-3 py-1.5 text-xs font-extrabold text-forest">Mulai dari dasar</span>
+            <span className="rounded-full bg-[#E6F5F3] px-3 py-1.5 text-xs font-extrabold text-forest">Mulai dari dasar</span>
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <Link href="/nahwu" className="dashboard-path-card dashboard-path-card-green">
@@ -182,12 +182,12 @@ export default async function DashboardPage() {
               {attemptRows.slice(0, 5).map((attempt) => (
                 <div key={attempt.id} className="flex items-center justify-between gap-3 py-3">
                   <div className="min-w-0"><p className="truncate text-sm font-bold text-ink">Latihan #{attempt.id.slice(0, 8)}</p><p className="mt-1 text-[11px] text-[#89958d]">{new Date(attempt.created_at).toLocaleDateString("id-ID", { day: "numeric", month: "short" })}</p></div>
-                  <span className="shrink-0 rounded-full bg-[#edf4ec] px-3 py-1 text-xs font-extrabold text-forest">{attempt.score}/{attempt.total}</span>
+                  <span className="shrink-0 rounded-full bg-[#E6F5F3] px-3 py-1 text-xs font-extrabold text-forest">{attempt.score}/{attempt.total}</span>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="mt-5 rounded-2xl bg-[#f7f8f3] p-5 text-center">
+            <div className="mt-5 rounded-2xl bg-[#FDFBF7] p-5 text-center">
               <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-forest"><BookOpenCheck size={20} /></span>
               <p className="mt-3 text-sm font-bold text-ink">Belum ada latihan</p>
               <p className="mt-1 text-xs leading-5 text-[#7d8981]">Kerjakan kuis pertamamu untuk mulai mengumpulkan XP.</p>

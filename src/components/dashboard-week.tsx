@@ -22,7 +22,7 @@ export function DashboardWeek({ days, todayXp }: { days: ActivityDay[]; todayXp:
         <span className="rounded-full bg-[#fff5d9] px-3 py-1.5 text-xs font-extrabold text-[#946e2e]">Target {dailyGoal} XP / hari</span>
       </div>
 
-      <div className="mt-5 rounded-2xl bg-[#f7f8f3] p-4">
+      <div className="mt-5 rounded-2xl bg-[#FDFBF7] p-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-sm font-extrabold text-ink"><Zap size={16} className="text-[#c28b29]" /> Target hari ini</div>
           <span className="text-xs font-bold tabular-nums text-[#718078]">{todayXp}/{dailyGoal} XP</span>
@@ -38,7 +38,7 @@ export function DashboardWeek({ days, todayXp }: { days: ActivityDay[]; todayXp:
           const height = day.xp > 0 ? Math.max(12, Math.round((day.xp / maxXp) * 76)) : 5;
           return (
             <div key={day.key} className="flex min-w-0 flex-col items-center gap-2" title={`${day.label}: ${day.xp} XP, ${day.quizzes} latihan`}>
-              <div className="flex h-20 w-full items-end justify-center rounded-xl bg-[#f7f8f3] px-1 pb-1.5">
+              <div className="flex h-20 w-full items-end justify-center rounded-xl bg-[#FDFBF7] px-1 pb-1.5">
                 <span className={`weekly-activity-bar ${day.xp > 0 ? "weekly-activity-active" : ""}`} style={{ height: `${height}px` }} />
               </div>
               <span className="text-[10px] font-bold text-[#829087]">{day.label}</span>

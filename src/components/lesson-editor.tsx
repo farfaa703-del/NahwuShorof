@@ -42,7 +42,7 @@ export function LessonEditor({ action, lesson, error }: Props) {
           <input name="order_no" type="number" min="1" className="field mt-2" defaultValue={safeLesson?.order_no ?? 1} />
         </label>
         <label className="flex items-center gap-3 self-end pb-3 text-sm font-bold text-ink">
-          <input type="checkbox" name="published" defaultChecked={safeLesson?.published ?? true} className="h-4 w-4 accent-[#176b52]" />
+          <input type="checkbox" name="published" defaultChecked={safeLesson?.published ?? true} className="h-4 w-4 accent-[#0D9488]" />
           Publikasikan materi
         </label>
       </div>

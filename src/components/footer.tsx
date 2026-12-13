@@ -12,6 +12,7 @@ export function Footer() {
           <Link href="/nahwu">Nahwu</Link>
           <Link href="/sharaf">Sharaf</Link>
           <Link href="/tashrif">Tashrif</Link>
+          <Link href="/kuis">Pusat Kuis</Link>
         </nav>
         <p>© {new Date().getFullYear()} Nahwu Sharaf Academy</p>
       </div>

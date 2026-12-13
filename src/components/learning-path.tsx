@@ -26,7 +26,7 @@ export function LearningPath({ lessons }: { lessons: Lesson[] }) {
         </span>
       </div>
 
-      <div className="mt-6 inline-flex rounded-full border border-[#e6e9df] bg-[#f7f8f3] p-1" role="tablist" aria-label="Pilih jalur pembelajaran">
+      <div className="mt-6 inline-flex rounded-full border border-[#e6e9df] bg-[#FDFBF7] p-1" role="tablist" aria-label="Pilih jalur pembelajaran">
         <button
           type="button"
           role="tab"
@@ -61,7 +61,7 @@ export function LearningPath({ lessons }: { lessons: Lesson[] }) {
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="text-[10px] font-extrabold uppercase tracking-[.15em] text-[#849087]">Tahap {index + 1}</span>
-                      <span className={`rounded-full px-2.5 py-1 text-[10px] font-extrabold ${isNahwu ? "bg-[#eaf3e9] text-forest" : "bg-[#f8f0df] text-[#946f32]"}`}>{lesson.level}</span>
+                      <span className={`rounded-full px-2.5 py-1 text-[10px] font-extrabold ${isNahwu ? "bg-[#E6F5F3] text-forest" : "bg-[#f8f0df] text-[#946f32]"}`}>{lesson.level}</span>
                     </span>
                     <span className="mt-1 block text-base font-extrabold leading-snug text-ink transition group-hover:text-forest">{lesson.title}</span>
                     <span className="mt-1 block text-sm leading-6 text-[#718078]">{lesson.summary}</span>

@@ -17,7 +17,7 @@ export async function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#e9e5d9] bg-[#faf8f1]/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-[#e9e5d9] bg-[#FDFBF7]/95 backdrop-blur">
       <div className="container-page flex min-h-[72px] items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-forest text-white"><BookOpen size={21} /></span>
@@ -31,6 +31,7 @@ export async function Header() {
           <Link className="nav-link" href="/nahwu">Belajar Nahwu</Link>
           <Link className="nav-link" href="/sharaf">Belajar Sharaf</Link>
           <Link className="nav-link" href="/tashrif">Tabel Tashrif</Link>
+          <Link className="nav-link" href="/kuis">Pusat Kuis</Link>
         </nav>
 
         <div className="flex items-center gap-2">

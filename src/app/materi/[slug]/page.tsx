@@ -6,14 +6,26 @@ import { getLessonBySlug } from "@/lib/data";
 import { ArabicText } from "@/components/arabic-text";
 import { repairMojibake } from "@/lib/text";
 import { SpeakArabicButton } from "@/components/speak-arabic-button";
+import { getLocalQuizBySlug } from "@/lib/curriculum";
 
 export default async function LessonPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const lesson = await getLessonBySlug(slug);
   if (!lesson) notFound();
 
-  const supabase = await createClient();
-  const { data: quizzes } = await supabase.from("quizzes").select("id,title").eq("lesson_id", lesson.id).eq("published", true);
+  let quizzes: Array<{ id: string; title: string }> = [];
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase.from("quizzes").select("id,title").eq("lesson_id", lesson.id).eq("published", true);
+    quizzes = data ?? [];
+  } catch {
+    const localQuiz = getLocalQuizBySlug(lesson.slug);
+    if (localQuiz) quizzes = [{ id: localQuiz.id, title: localQuiz.title }];
+  }
+  if (!quizzes.length) {
+    const localQuiz = getLocalQuizBySlug(lesson.slug);
+    if (localQuiz) quizzes = [{ id: localQuiz.id, title: localQuiz.title }];
+  }
 
   return (
     <article className="container-page max-w-4xl py-10">

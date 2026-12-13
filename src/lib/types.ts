@@ -21,11 +21,23 @@ export type Lesson = {
   created_at: string;
 };
 
+export type QuizQuestionType =
+  | "multiple_choice"
+  | "true_false"
+  | "matching"
+  | "word_order"
+  | "harakat"
+  | "pattern";
+
 export type QuizQuestion = {
+  type?: QuizQuestionType;
   question: string;
   options: string[];
   answer: number;
   explanation?: string;
+  prompt?: string;
+  tokens?: string[];
+  correctText?: string;
 };
 
 export type Quiz = {
