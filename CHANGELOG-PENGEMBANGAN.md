@@ -48,3 +48,10 @@ Jalankan `supabase/gamification.sql` satu kali melalui Supabase Dashboard → SQ
 - Pembaruan palet warna menjadi teal, royal blue, amber, sand beige, dan navy.
 - Penambahan kurikulum lokal sebagai fallback pratinjau sebelum Supabase dikonfigurasi.
 - Migrasi database tersedia pada `supabase/expanded-curriculum.sql`.
+
+## Perbaikan interaksi kuis (13 Desember 2026)
+- Enam kartu jenis kuis di Pusat Kuis sekarang berupa tautan aktif yang membuka latihan khusus sesuai jenisnya.
+- Halaman mode kuis menggabungkan soal sejenis dari 35 bab (20 Nahwu dan 15 Sharaf), sehingga kartu tidak lagi hanya menjadi informasi visual.
+- Kuis lengkap 10 soal campuran tetap tersedia untuk setiap bab melalui daftar bab di Pusat Kuis.
+- Kartu materi Nahwu dan Sharaf sekarang memiliki tombol langsung **Kuis bab**.
+- Rute kuis mendukung pencarian berdasarkan ID kuis maupun slug bab, lalu mengambil kuis database agar hasil kuis per bab tetap dapat disimpan untuk pengguna yang login.

@@ -16,8 +16,9 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   let quizzes: Array<{ id: string; title: string }> = [];
   try {
     const supabase = await createClient();
-    const { data } = await supabase.from("quizzes").select("id,title").eq("lesson_id", lesson.id).eq("published", true);
-    quizzes = data ?? [];
+    const { data } = await supabase.from("quizzes").select("id,title,questions").eq("lesson_id", lesson.id).eq("published", true).order("created_at", { ascending: true });
+    const completeQuiz = (data ?? []).find((item) => Array.isArray(item.questions) && item.questions.length >= 10);
+    quizzes = completeQuiz ? [{ id: completeQuiz.id, title: completeQuiz.title }] : [];
   } catch {
     const localQuiz = getLocalQuizBySlug(lesson.slug);
     if (localQuiz) quizzes = [{ id: localQuiz.id, title: localQuiz.title }];
@@ -52,7 +53,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
       </div>
       {quizzes?.length ? (
         <div className="surface mt-6 flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center">
-          <div><h2 className="font-extrabold text-ink">Uji pemahamanmu</h2><p className="mt-1 text-sm text-[#68766e]">Kerjakan latihan setelah mempelajari materi.</p></div>
+          <div><h2 className="font-extrabold text-ink">Kuis bab ini · 10 soal</h2><p className="mt-1 text-sm text-[#68766e]">Uji pemahaman setelah belajar. Soal memadukan enam jenis permainan interaktif.</p></div>
           <div className="flex flex-wrap gap-2">{quizzes.map((quiz) => <Link key={quiz.id} href={`/kuis/${quiz.id}`} className="btn-primary"><ClipboardList size={16} /> {quiz.title}</Link>)}</div>
         </div>
       ) : null}

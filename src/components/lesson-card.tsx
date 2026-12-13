@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, BookOpen } from "lucide-react";
+import { ArrowUpRight, BookOpen, ClipboardList } from "lucide-react";
 import type { Lesson } from "@/lib/types";
 
 export function LessonCard({ lesson }: { lesson: Lesson }) {
@@ -34,11 +34,16 @@ export function LessonCard({ lesson }: { lesson: Lesson }) {
       </div>
       <h3 className="text-lg font-extrabold text-ink">{lesson.title}</h3>
       <p className="mt-2 flex-1 text-sm leading-6 text-[#65736b]">{lesson.summary}</p>
-      <div className="mt-5 flex items-center justify-between border-t border-[#efede6] pt-4">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#efede6] pt-4">
         <span className="text-xs font-semibold text-[#8a958e]">Tingkat {lesson.level}</span>
-        <Link href={`/materi/${lesson.slug}`} className="inline-flex items-center gap-1 text-sm font-bold text-forest group-hover:gap-2">
-          Pelajari <ArrowUpRight size={16} />
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href={`/materi/${lesson.slug}`} className="inline-flex items-center gap-1 text-sm font-bold text-forest group-hover:gap-2">
+            Pelajari <ArrowUpRight size={16} />
+          </Link>
+          <Link href={`/kuis/${lesson.slug}`} className="inline-flex items-center gap-1 rounded-full bg-[#E6F5F3] px-3 py-2 text-xs font-extrabold text-[#0D766E] transition hover:bg-[#D4F0EA]">
+            <ClipboardList size={14} /> Kuis bab
+          </Link>
+        </div>
       </div>
       </div>
     </article>

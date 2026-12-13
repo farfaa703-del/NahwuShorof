@@ -44,17 +44,29 @@ export default async function QuizHubPage() {
 
   const firstQuizByLesson = new Map<string, QuizRecord>();
   for (const quiz of quizRecords) {
-    if (!firstQuizByLesson.has(quiz.lesson_id)) firstQuizByLesson.set(quiz.lesson_id, quiz);
+    const current = firstQuizByLesson.get(quiz.lesson_id);
+    if (!current || (current.questions?.length ?? 0) < 10 && (quiz.questions?.length ?? 0) >= 10) {
+      firstQuizByLesson.set(quiz.lesson_id, quiz);
+    }
   }
 
   const entries = lessons.map((lesson) => {
     const databaseQuiz = firstQuizByLesson.get(lesson.id);
     const localQuiz = getLocalQuizBySlug(lesson.slug);
-    const quiz = databaseQuiz ?? (localQuiz ? { ...localQuiz, questions: localQuiz.questions } : null);
+    const quiz = databaseQuiz && databaseQuiz.questions?.length >= 10
+      ? databaseQuiz
+      : (localQuiz ? { ...localQuiz, questions: localQuiz.questions } : databaseQuiz ?? null);
     return { lesson, quiz };
   });
   const nahwu = entries.filter((item) => item.lesson.subject === "nahwu");
   const sharaf = entries.filter((item) => item.lesson.subject === "sharaf");
+  const modeQuestionCounts = new Map<QuizQuestionType, number>(quizModes.map((mode) => [mode.type, 0] as const));
+  for (const { quiz } of entries) {
+    for (const question of quiz?.questions ?? []) {
+      const type = question.type ?? "multiple_choice";
+      modeQuestionCounts.set(type, (modeQuestionCounts.get(type) ?? 0) + 1);
+    }
+  }
 
   function LessonQuizList({ title, subtitle, items, accent }: { title: string; subtitle: string; items: typeof entries; accent: "teal" | "blue" }) {
     return (
@@ -84,7 +96,7 @@ export default async function QuizHubPage() {
                 <div className="mt-5 flex items-center justify-between border-t border-[#EDF0F4] pt-4">
                   <span className="text-xs font-semibold text-[#8793A0]">{questions.length || 10} soal · {lesson.level}</span>
                   <Link href={quiz ? `/kuis/${quiz.id}` : `/materi/${lesson.slug}`} className="inline-flex items-center gap-1 text-sm font-extrabold text-[#0D9488] hover:gap-2">
-                    Mulai kuis <ArrowRight size={15} />
+                    {quiz ? "Mulai kuis bab" : "Pelajari materi"} <ArrowRight size={15} />
                   </Link>
                 </div>
               </article>
@@ -101,7 +113,7 @@ export default async function QuizHubPage() {
         <div className="relative z-10 max-w-3xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[.16em] text-[#DDF7F2]"><Sparkles size={14} /> Ruang latihan interaktif</span>
           <h1 className="mt-5 text-3xl font-black leading-tight sm:text-4xl">Pusat Kuis Nahwu & Sharaf</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">Belajar tidak berhenti setelah membaca. Uji pemahaman melalui berbagai tantangan, dari mengenali harakat sampai menyusun kalimat Arab.</p>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">Pilih jenis permainan untuk latihan gabungan dari seluruh bab, atau pilih bab tertentu untuk mengerjakan kuis lengkap berisi 10 soal campuran.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             <span className="rounded-full bg-white/10 px-3 py-2 text-xs font-bold">20 bab Nahwu</span>
             <span className="rounded-full bg-white/10 px-3 py-2 text-xs font-bold">15 bab Sharaf</span>
@@ -111,13 +123,40 @@ export default async function QuizHubPage() {
         <div className="quiz-hub-orbit" aria-hidden="true"><span>نَ</span><span>صَ</span><span>؟</span></div>
       </div>
 
-      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 mb-3 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p className="text-xs font-extrabold uppercase tracking-[.16em] text-[#0D9488]">Pilih permainan</p>
+          <h2 className="mt-1 text-xl font-black text-[#0B1F3A]">Enam jenis kuis interaktif</h2>
+        </div>
+        <span className="text-xs font-semibold text-[#829087]">Klik salah satu kartu untuk mulai</span>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {quizModes.map((mode) => {
           const Icon = mode.icon;
-          return <div key={mode.type} className="surface flex items-center gap-3 p-4"><span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${mode.tone}`}><Icon size={20} /></span><div><h2 className="text-sm font-extrabold text-[#0B1F3A]">{mode.title}</h2><p className="mt-1 text-xs leading-5 text-[#778494]">{mode.description}</p></div></div>;
+          return (
+            <Link
+              key={mode.type}
+              href={`/kuis/jenis/${mode.type}`}
+              aria-label={`Mulai kuis ${mode.title}`}
+              className="surface group flex items-center gap-3 rounded-3xl p-4 transition duration-200 hover:-translate-y-1 hover:border-[#0D9488]/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] focus-visible:ring-offset-2"
+            >
+              <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${mode.tone}`}><Icon size={20} /></span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-extrabold text-[#0B1F3A]">{mode.title}</span>
+                <span className="mt-1 block text-xs leading-5 text-[#778494]">{mode.description}</span>
+                <span className="mt-2 block text-[11px] font-extrabold text-[#0D9488]">{modeQuestionCounts.get(mode.type) ?? 0} soal · klik untuk mulai</span>
+              </span>
+              <ArrowRight size={18} className="shrink-0 text-[#9AA4AD] transition group-hover:translate-x-1 group-hover:text-[#0D9488]" />
+            </Link>
+          );
         })}
       </div>
 
+      <div id="kuis-per-bab" className="mt-14 rounded-2xl border border-[#DCEBE8] bg-[#F4FBF9] p-5 sm:p-6">
+        <p className="text-xs font-extrabold uppercase tracking-[.16em] text-[#0D9488]">Jalur latihan kedua</p>
+        <h2 className="mt-1 text-xl font-black text-[#0B1F3A]">Kuis lengkap berdasarkan bab</h2>
+        <p className="mt-2 text-sm leading-6 text-[#68766e]">Pilih bab yang sudah dipelajari. Setiap kuis bab berisi 10 soal campuran dari keenam jenis permainan dan dapat digunakan untuk mencatat XP serta progres akun setelah login.</p>
+      </div>
       <LessonQuizList title="Latihan Ilmu Nahwu" subtitle="Tata bahasa Arab" items={nahwu} accent="teal" />
       <LessonQuizList title="Latihan Ilmu Sharaf" subtitle="Perubahan bentuk kata" items={sharaf} accent="blue" />
       <div className="mt-10 rounded-2xl border border-[#F1DDAE] bg-[#FFFAEC] p-4 text-sm leading-6 text-[#8B641A]">
