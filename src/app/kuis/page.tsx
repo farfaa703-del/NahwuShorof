@@ -23,12 +23,12 @@ export const metadata: Metadata = {
 };
 
 const quizModes: Array<{ type: QuizQuestionType; title: string; description: string; icon: typeof CircleHelp; tone: string }> = [
-  { type: "multiple_choice", title: "Pilihan Ganda", description: "Game Show · Pilih jawaban, raih bonus streak.", icon: CircleHelp, tone: "bg-[#EEF3FF] text-[#2563EB]" },
-  { type: "true_false", title: "Benar atau Salah", description: "Swipe Card · Geser kartu atau ketuk jawaban.", icon: CheckCircle2, tone: "bg-[#E6F5F3] text-[#0D9488]" },
-  { type: "matching", title: "Menjodohkan", description: "Memory Match · Buka kartu dan pilih pasangan.", icon: Link2, tone: "bg-[#FFF3D6] text-[#B77908]" },
-  { type: "word_order", title: "Susun Kata", description: "Word Puzzle · Ketuk atau seret balok kata.", icon: Grip, tone: "bg-[#F2EDFF] text-[#7855C7]" },
-  { type: "harakat", title: "Tebak Harakat", description: "Bubble Pop · Pecahkan gelembung jawaban benar.", icon: Sparkles, tone: "bg-[#E8F4FF] text-[#2876B9]" },
-  { type: "pattern", title: "Tebak Pola", description: "Treasure Box · Buka peti dengan pola yang tepat.", icon: Type, tone: "bg-[#FDECEC] text-[#C65D5D]" },
+  { type: "multiple_choice", title: "Pilihan Ganda", description: "Portal Ilmu 3D · Buka pintu jawaban.", icon: CircleHelp, tone: "bg-[#EEF3FF] text-[#2563EB]" },
+  { type: "true_false", title: "Benar atau Salah", description: "Perisai Kebenaran 3D · Geser atau pilih perisai.", icon: CheckCircle2, tone: "bg-[#E6F5F3] text-[#0D9488]" },
+  { type: "matching", title: "Menjodohkan", description: "Perpustakaan Misteri 3D · Buka buku pasangan.", icon: Link2, tone: "bg-[#FFF3D6] text-[#B77908]" },
+  { type: "word_order", title: "Susun Kata", description: "Bengkel Kata 3D · Ketuk atau seret balok kata.", icon: Grip, tone: "bg-[#F2EDFF] text-[#7855C7]" },
+  { type: "harakat", title: "Tebak Harakat", description: "Kristal Harakat 3D · Pecahkan kristal yang tepat.", icon: Sparkles, tone: "bg-[#E8F4FF] text-[#2876B9]" },
+  { type: "pattern", title: "Tebak Pola", description: "Peti Wazan 3D · Buka peti yang tepat.", icon: Type, tone: "bg-[#FDECEC] text-[#C65D5D]" },
 ];
 
 type QuizRecord = { id: string; lesson_id: string; title: string; questions: QuizQuestion[] };

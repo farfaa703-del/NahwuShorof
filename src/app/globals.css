@@ -944,3 +944,35 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(13,148,136,.38);
 .arc-review details p { margin-top:8px; }
 @media(max-width:520px) { .arcade { border-radius:20px;padding:15px; } .arc-mode-icon { width:38px;height:38px; } .arc-stats span { padding:7px 6px;font-size:12px; } .arc-stats { gap:4px; } .arc-options { grid-template-columns:1fr;gap:10px; } .arc-option { min-height:72px;padding:13px; } .arc-true_false .arc-options,.arc-harakat .arc-options { grid-template-columns:repeat(2,minmax(0,1fr)); } .arc-harakat .arc-option { min-height:94px;padding:8px;gap:4px; } .arc-matching .arc-option { min-height:82px; } .arc-footer .arc-primary { width:100%; } .arc-token-bank { gap:8px; } .arc-tile { font-size:19px;padding:8px 12px; } }
 @media(prefers-reduced-motion:reduce) { .arcade *, .arcade *::before,.arcade *::after { animation:none !important;transition:none !important; } .arc-confetti,.arc-pop-ring { display:none; } }
+
+/* Arcade V4: interactive, projected 3D objects embedded in answer controls. */
+.arcade { background:#f7f8fc;border:1px solid #dce3ee;box-shadow:0 22px 65px #172b5420; }
+.arc-top { padding:6px 0 4px; }
+.arc-question { background:linear-gradient(125deg,#172c51,#263b66);color:#fff;border-color:#334b77;box-shadow:0 8px 18px #14264a20; }
+.arc-question-label { color:#c6d8f6; }
+.arc-term { background:#ffffff13;border-color:#ffffff25;color:white; }
+.arc-options { gap:16px; }
+.arcade .arc-option { display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;min-height:0;border-radius:18px;background:linear-gradient(145deg,#edf2fc,#dce5f4);border:2px solid #c2cfe3;box-shadow:0 5px 0 #a9b9d4,0 9px 16px #22396216;text-align:left;overflow:hidden; }
+.arcade .arc-option:hover:not(:disabled) { border-color:var(--arc-accent); }
+.arc-model { display:block;width:100%;height:auto;aspect-ratio:320/226;object-fit:contain;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,#ffffffcf,transparent 67%); }
+.arc-choice-label { display:flex;align-items:center;gap:8px;width:100%;flex:1;min-height:64px;background:#fff;padding:12px;border-top:1px solid #cbd7e9; }
+.arcade .arc-option-badge { width:30px;height:30px;display:grid;border-radius:9px; }
+.arcade .arc-option-text { flex:1;font-size:14px;line-height:1.55;min-width:0; }
+.arcade.arc-harakat .arc-option-text { font-size:22px; }
+.arcade .arc-selected { border-color:var(--arc-accent);box-shadow:0 5px 0 var(--arc-accent);background:linear-gradient(145deg,var(--arc-pale),#d9e5f5); }
+.arcade .arc-right { border-color:#239b70;box-shadow:0 5px 0 #258d70;background:linear-gradient(145deg,#ecfbf4,#c2eedc); }
+.arcade .arc-right .arc-choice-label { background:#e8f8ef; }
+.arcade .arc-wrong { border-color:#cc6572;box-shadow:0 5px 0 #bc5d6a;background:linear-gradient(145deg,#fff1f3,#f7d8db); }
+.arcade .arc-wrong .arc-choice-label { background:#fff0f2; }
+.arc-matching .arc-face-down { background:linear-gradient(145deg,#fff6e8,#ead5ad); }
+.arc-harakat .arc-option { border-radius:18px; }
+.arc-true_false .arc-option-text { text-align:left; }
+.arc-tile { display:inline-flex;flex-direction:column;align-items:center;min-width:74px;padding:3px 7px 8px; }
+.arc-tile .arc-model { width:74px; }
+.arc-word-board { background:linear-gradient(145deg,#e5ecfb,#f2f6ff);border-color:#91a7d2;min-height:124px; }
+.arc-word-board .arc-tile { min-width:64px; }
+.arc-word-board .arc-model { width:58px; }
+.arc-tile:disabled { opacity:.38; }
+.arc-word-success .arc-tile:disabled { opacity:1; }
+.arcade button:focus-visible { outline:3px solid #0d9488;outline-offset:3px; }
+@media(max-width:520px){ .arcade .arc-options { grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; } .arcade .arc-choice-label { padding:8px;gap:5px;min-height:60px;align-items:flex-start; } .arcade .arc-option-text { font-size:12px; } .arcade .arc-option-badge { width:24px;height:24px;font-size:11px; } .arcade .arc-option-badge svg { width:16px;height:16px; } .arcade .arc-status { width:16px; } .arcade.arc-harakat .arc-option-text { font-size:18px; } }
