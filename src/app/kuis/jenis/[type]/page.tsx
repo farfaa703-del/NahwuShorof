@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Sparkles } from "lucide-react";
-import { QuizForm } from "@/components/quiz-form";
+import { ArrowLeft } from "lucide-react";
+import { QuizArcade } from "@/components/quiz-arcade";
 import { getPublishedLessons } from "@/lib/data";
 import { getLocalQuizBySlug } from "@/lib/curriculum";
 import { createClient } from "@/lib/supabase/server";
@@ -66,21 +66,14 @@ export default async function QuizModePage({ params }: { params: Promise<{ type:
       <Link href="/kuis" className="inline-flex items-center gap-2 text-sm font-bold text-[#0D9488] hover:gap-3">
         <ArrowLeft size={16} /> Kembali ke pusat kuis
       </Link>
-      <div className="quiz-hub-hero relative mt-7 overflow-hidden rounded-[30px] p-7 text-white sm:p-9">
-        <div className="relative z-10">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[.16em] text-[#DDF7F2]">
-            <Sparkles size={14} /> Mode kuis pilihan
-          </span>
-          <h1 className="mt-4 text-3xl font-black">{mode.title}</h1>
-          <p className="mt-2 max-w-xl text-sm leading-7 text-white/80">{mode.description} Soal dipilih secara acak dari seluruh materi Nahwu dan Sharaf. Setiap sesi berisi maksimal 20 soal. Mainkan mode petualangan dengan karakter animasi dan koin, atau pilih kuis biasa.</p>
-          <div className="mt-5 inline-flex rounded-full bg-[#F59E0B] px-4 py-2 text-sm font-extrabold text-[#172B4D]">
-            {questions.length} soal per sesi
-          </div>
-        </div>
+      <div className="mt-5 flex flex-wrap items-end justify-between gap-3">
+        <div><h1 className="text-2xl font-black text-[#0B1F3A] sm:text-3xl">{mode.title}</h1>
+        <p className="mt-1 text-sm leading-6 text-[#68766e]">{mode.description}</p></div>
+        <span className="rounded-full bg-[#E6F5F3] px-3 py-2 text-xs font-bold text-[#0D766E]">{questions.length} soal acak · Tanpa timer</span>
       </div>
 
       <div className="mt-7">
-        <QuizForm key={type} quizId={`mode-${type}`} questions={questions} persist={false} retryQuestionBank={questionBank} />
+        <QuizArcade key={type} type={type} questions={questions} bank={questionBank} />
       </div>
 
       <div className="mt-7 rounded-2xl border border-[#F1DDAE] bg-[#FFFAEC] p-4 text-sm leading-6 text-[#8B641A]">
