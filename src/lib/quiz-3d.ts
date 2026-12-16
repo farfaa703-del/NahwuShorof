@@ -27,7 +27,7 @@ function sphere(f: Face[],center: V,r: number,color: string,t: Transform=identit
  function v(i:number,j:number):V {const a=i*Math.PI/m,b=j*2*Math.PI/n;return t(add(center,[r*Math.sin(a)*Math.cos(b),r*Math.cos(a),r*Math.sin(a)*Math.sin(b)]));}
  for(let i=0;i<m;i++)for(let j=0;j<n;j++)f.push({points:[v(i,j),v(i,j+1),v(i+1,j+1),v(i+1,j)],color});
 }
-function gem(f: Face[],c: V,r:number,color:string){const p:V[]=[[0,r*1.25,0],[r,0,0],[0,0,-r],[-r,0,0],[0,0,r],[0,-r*1.25,0]];for(let i=1;i<=4;i++){let j=i===4?1:i+1;f.push({points:[p[0],p[i],p[j]].map(v=>add(c,v)),color},{points:[p[5],p[j],p[i]].map(v=>add(c,v)),color});}}
+function gem(f: Face[],c: V,r:number,color:string){const p:V[]=[[0,r*1.25,0],[r,0,0],[0,0,-r],[-r,0,0],[0,0,r],[0,-r*1.25,0]];for(let i=1;i<=4;i++){const j=i===4?1:i+1;f.push({points:[p[0],p[i],p[j]].map(v=>add(c,v)),color},{points:[p[5],p[j],p[i]].map(v=>add(c,v)),color});}}
 const palette=['#7763df','#1689b2','#e6a23c','#21a88b'];
 export function drawQuizModel(ctx: CanvasRenderingContext2D,kind:ModelKind,index:number,state:ModelState,progress:number,width:number,height:number){
  const f:Face[]=[];const a=palette[index%4];const good=state==='correct',bad=state==='wrong',sel=state==='selected',reveal=state==='revealed';
