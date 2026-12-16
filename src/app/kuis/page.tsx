@@ -13,6 +13,8 @@ import {
 import { getPublishedLessons } from "@/lib/data";
 import { getLocalQuizBySlug } from "@/lib/curriculum";
 import { createClient } from "@/lib/supabase/server";
+import { MAX_MODE_QUESTIONS, uniqueModeQuestions } from "@/lib/quiz-session";
+import { repairDatabaseText } from "@/lib/text";
 import type { QuizQuestion, QuizQuestionType } from "@/lib/types";
 
 export const metadata: Metadata = {
@@ -37,7 +39,7 @@ export default async function QuizHubPage() {
   try {
     const supabase = await createClient();
     const { data } = await supabase.from("quizzes").select("id,lesson_id,title,questions").eq("published", true).order("created_at", { ascending: true });
-    quizRecords = (data ?? []) as QuizRecord[];
+    quizRecords = repairDatabaseText(data ?? []) as QuizRecord[];
   } catch {
     // The bundled curriculum below keeps the public learning experience usable before Supabase is connected.
   }
@@ -60,13 +62,18 @@ export default async function QuizHubPage() {
   });
   const nahwu = entries.filter((item) => item.lesson.subject === "nahwu");
   const sharaf = entries.filter((item) => item.lesson.subject === "sharaf");
-  const modeQuestionCounts = new Map<QuizQuestionType, number>(quizModes.map((mode) => [mode.type, 0] as const));
+  const modeQuestionBanks = new Map<QuizQuestionType, QuizQuestion[]>(quizModes.map((mode) => [mode.type, []]));
   for (const { quiz } of entries) {
     for (const question of quiz?.questions ?? []) {
       const type = question.type ?? "multiple_choice";
-      modeQuestionCounts.set(type, (modeQuestionCounts.get(type) ?? 0) + 1);
+      modeQuestionBanks.get(type)?.push(question);
     }
   }
+
+  const modeQuestionCounts = new Map(quizModes.map((mode) => [
+    mode.type,
+    Math.min(MAX_MODE_QUESTIONS, uniqueModeQuestions(modeQuestionBanks.get(mode.type) ?? []).length),
+  ] as const));
 
   function LessonQuizList({ title, subtitle, items, accent }: { title: string; subtitle: string; items: typeof entries; accent: "teal" | "blue" }) {
     return (
@@ -113,11 +120,11 @@ export default async function QuizHubPage() {
         <div className="relative z-10 max-w-3xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[.16em] text-[#DDF7F2]"><Sparkles size={14} /> Ruang latihan interaktif</span>
           <h1 className="mt-5 text-3xl font-black leading-tight sm:text-4xl">Pusat Kuis Nahwu & Sharaf</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">Pilih jenis permainan untuk latihan gabungan dari seluruh bab, atau pilih bab tertentu untuk mengerjakan kuis lengkap berisi 10 soal campuran.</p>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">Pilih jenis permainan untuk latihan acak maksimal 20 soal per sesi, atau pilih bab tertentu untuk mengerjakan kuis lengkap berisi 10 soal campuran.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             <span className="rounded-full bg-white/10 px-3 py-2 text-xs font-bold">20 bab Nahwu</span>
             <span className="rounded-full bg-white/10 px-3 py-2 text-xs font-bold">15 bab Sharaf</span>
-            <span className="rounded-full bg-[#F59E0B] px-3 py-2 text-xs font-extrabold text-[#172B4D]">350 soal total</span>
+            <span className="rounded-full bg-[#F59E0B] px-3 py-2 text-xs font-extrabold text-[#172B4D]">Maks. {MAX_MODE_QUESTIONS} soal per jenis</span>
           </div>
         </div>
         <div className="quiz-hub-orbit" aria-hidden="true"><span>نَ</span><span>صَ</span><span>؟</span></div>
@@ -137,6 +144,7 @@ export default async function QuizHubPage() {
             <Link
               key={mode.type}
               href={`/kuis/jenis/${mode.type}`}
+              prefetch={false}
               aria-label={`Mulai kuis ${mode.title}`}
               className="surface group flex items-center gap-3 rounded-3xl p-4 transition duration-200 hover:-translate-y-1 hover:border-[#0D9488]/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] focus-visible:ring-offset-2"
             >

@@ -17,15 +17,18 @@ import {
 } from "lucide-react";
 
 import type { QuizQuestion, QuizQuestionType } from "@/lib/types";
+import { selectModeQuestions } from "@/lib/quiz-session";
 import { containsArabic, repairMojibake } from "@/lib/text";
 import { saveQuizAttempt } from "@/app/kuis/actions";
 import { useInteractions } from "@/components/interaction-provider";
+import { QuizAdventure } from "@/components/quiz-adventure";
 import { SpeakArabicButton } from "@/components/speak-arabic-button";
 
 type Props = {
   quizId: string;
   questions: QuizQuestion[];
   persist?: boolean;
+  retryQuestionBank?: QuizQuestion[];
 };
 
 type Result = { score: number; total: number; xpEarned: number };
@@ -67,10 +70,16 @@ function answerText(question: QuizQuestion, answer: number | undefined, orderedT
   return question.options[answer] ?? "Jawaban belum sesuai";
 }
 
-export function QuizForm({ quizId, questions, persist = true }: Props) {
+export function QuizForm({ quizId, questions: initialQuestions, persist = true, retryQuestionBank }: Props) {
+  const [retryQuestions, setRetryQuestions] = useState<QuizQuestion[] | null>(null);
+  const questions = retryQuestions ?? initialQuestions;
   const [answers, setAnswers] = useState<number[]>([]);
   const [wordSelections, setWordSelections] = useState<number[][]>([]);
   const [current, setCurrent] = useState(0);
+  const [adventure, setAdventure] = useState(!persist);
+  const [checks, setChecks] = useState<Record<number, { signature: string; correct: boolean }>>({});
+  const [gameEvent, setGameEvent] = useState(0);
+  const [animateCheck, setAnimateCheck] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
@@ -87,7 +96,46 @@ export function QuizForm({ quizId, questions, persist = true }: Props) {
     [answers, total]
   );
 
+  // A check is valid only for the current answer (including the exact word order).
+  function signature(index: number) {
+    if (answers[index] === undefined) return undefined;
+    return questionType(questions[index]) === "word_order"
+      ? JSON.stringify(wordSelections[index] ?? []) : String(answers[index]);
+  }
+  const validChecks = Object.entries(checks).filter(([index, check]) => signature(Number(index)) === check.signature);
+  const gameCoins = validChecks.filter(([, check]) => check.correct).length;
+  const currentSignature = signature(current);
+  const feedback = currentSignature !== undefined && checks[current]?.signature === currentSignature ? checks[current].correct : undefined;
+
+  function checkAnswer() {
+    if (currentSignature === undefined || feedback !== undefined || !question) return;
+    const correct = currentType === "word_order"
+      ? normalizeArabicPhrase(currentWordSelection.map((index) => question.tokens?.[index] ?? "").join(" ")) === normalizeArabicPhrase(question.correctText ?? "")
+      : answers[current] === question.answer;
+    setChecks((previous) => ({ ...previous, [current]: { signature: currentSignature, correct } }));
+    setGameEvent((previous) => previous + 1);
+    setAnimateCheck(true);
+    playSound(correct ? "select" : "error");
+  }
+
+  function goTo(index: number) {
+    setAnimateCheck(false);
+    setCurrent(index);
+    setError("");
+  }
+
+  function invalidateCheck() {
+    setAnimateCheck(false);
+    setChecks((previous) => {
+      if (!previous[current]) return previous;
+      const next = { ...previous };
+      delete next[current];
+      return next;
+    });
+  }
+
   function choose(optionIndex: number) {
+    if (answers[current] !== optionIndex) invalidateCheck();
     playSound("select");
     setAnswers((previous) => {
       const next = [...previous];
@@ -99,6 +147,7 @@ export function QuizForm({ quizId, questions, persist = true }: Props) {
 
   function addWordToken(tokenIndex: number) {
     if (currentWordSelection.includes(tokenIndex)) return;
+    invalidateCheck();
     const nextSelection = [...currentWordSelection, tokenIndex];
     setWordSelections((previous) => {
       const next = [...previous];
@@ -125,6 +174,7 @@ export function QuizForm({ quizId, questions, persist = true }: Props) {
   }
 
   function undoWordToken() {
+    invalidateCheck();
     const nextSelection = currentWordSelection.slice(0, -1);
     setWordSelections((previous) => {
       const next = [...previous];
@@ -140,6 +190,7 @@ export function QuizForm({ quizId, questions, persist = true }: Props) {
   }
 
   function resetWordTokens() {
+    invalidateCheck();
     setWordSelections((previous) => {
       const next = [...previous];
       next[current] = [];
@@ -158,6 +209,14 @@ export function QuizForm({ quizId, questions, persist = true }: Props) {
     if (Array.from({ length: total }, (_, index) => answers[index]).some((answer) => answer === undefined)) {
       playSound("error");
       setError("Masih ada soal yang belum dijawab atau susunan katanya belum selesai. Periksa kembali, ya!");
+      return;
+    }
+
+    if (!persist && adventure && validChecks.length < total) {
+      const checkedIndexes = new Set(validChecks.map(([index]) => Number(index)));
+      const firstUnchecked = questions.findIndex((_, index) => !checkedIndexes.has(index));
+      goTo(firstUnchecked);
+      setError("Periksa jawaban ini terlebih dahulu untuk menyelesaikan petualangan.");
       return;
     }
 
@@ -192,7 +251,14 @@ export function QuizForm({ quizId, questions, persist = true }: Props) {
   }
 
   function retry() {
+    // Only the six practice modes are randomized; chapter scoring stays unchanged.
+    if (!persist && retryQuestionBank) {
+      setRetryQuestions(selectModeQuestions(retryQuestionBank));
+    }
     setAnswers([]);
+    setChecks({});
+    setGameEvent(0);
+    setAnimateCheck(false);
     setWordSelections([]);
     setCurrent(0);
     setResult(null);
@@ -216,6 +282,7 @@ export function QuizForm({ quizId, questions, persist = true }: Props) {
           <p className="mt-4 text-sm font-bold uppercase tracking-widest text-[#0D9488]">Latihan selesai!</p>
           <p className="mt-2 text-5xl font-black text-[#0B1F3A]">{percentage}<span className="text-2xl">%</span></p>
           <p className="mt-2 text-[#68766e]">Jawaban benar {result.score} dari {result.total} soal.</p>
+          {!persist && adventure && <p className="mx-auto mt-3 inline-flex rounded-full bg-[#FFF3D6] px-4 py-2 text-sm font-extrabold text-[#80530A]">🪙 {gameCoins} koin petualangan · {validChecks.length}/{total} diperiksa</p>}
           {persist ? (
             <div className="mx-auto mt-5 inline-flex items-center gap-2 rounded-2xl bg-[#E6F5F3] px-5 py-3 text-[#0D9488]">
               <span className="text-xl">⚡</span>
@@ -266,6 +333,13 @@ export function QuizForm({ quizId, questions, persist = true }: Props) {
 
   return (
     <div className="space-y-5">
+      {!persist && <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#D9E4E2] bg-white p-3">
+        <span className="text-sm font-bold text-[#0B1F3A]">Mode bermain</span>
+        <div className="flex gap-1" role="group" aria-label="Pilih mode bermain">
+          <button type="button" aria-pressed={adventure} onClick={() => { setAnimateCheck(false); setAdventure(true); }} className={`rounded-xl px-3 py-2 text-xs font-bold ${adventure ? "bg-[#0D766E] text-white" : "bg-[#F0F2F5] text-[#52645a]"}`}>🎮 Petualangan</button>
+          <button type="button" aria-pressed={!adventure} onClick={() => { setAnimateCheck(false); setAdventure(false); }} className={`rounded-xl px-3 py-2 text-xs font-bold ${!adventure ? "bg-[#0D766E] text-white" : "bg-[#F0F2F5] text-[#52645a]"}`}>Kuis biasa</button>
+        </div>
+      </div>}
       <section className="surface p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -279,7 +353,7 @@ export function QuizForm({ quizId, questions, persist = true }: Props) {
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           {questions.map((item, index) => (
-            <button key={index} type="button" onClick={() => setCurrent(index)} aria-label={`Ke soal ${index + 1}`} aria-current={current === index ? "step" : undefined}
+            <button key={index} type="button" onClick={() => goTo(index)} aria-label={`Ke soal ${index + 1}`} aria-current={current === index ? "step" : undefined}
               className={`quiz-number grid h-8 w-8 place-items-center rounded-full text-xs font-extrabold ${current === index ? "bg-[#0B1F3A] text-white" : answers[index] !== undefined ? "bg-[#DDF3EF] text-[#0D9488]" : "bg-[#F0F2F5] text-[#758397]"}`}>
               {index + 1}
             </button>
@@ -350,14 +424,16 @@ export function QuizForm({ quizId, questions, persist = true }: Props) {
           </div>
         )}
 
+        {!persist && adventure && <div className="mt-5"><QuizAdventure type={currentType} total={total} checked={validChecks.length} coins={gameCoins} feedback={feedback} event={gameEvent} animate={animateCheck} canCheck={currentSignature !== undefined} onCheck={checkAnswer}/></div>}
+
         {error && <p role="alert" className="mt-5 rounded-xl border border-red-100 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
 
         <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#EDF0F4] pt-5">
-          <button type="button" className="btn-secondary" onClick={() => setCurrent((value) => Math.max(0, value - 1))} disabled={current === 0}><ArrowLeft size={16} /> Sebelumnya</button>
+          <button type="button" className="btn-secondary" onClick={() => goTo(Math.max(0, current - 1))} disabled={current === 0}><ArrowLeft size={16} /> Sebelumnya</button>
           {current < total - 1 ? (
-            <button type="button" className="btn-primary" onClick={() => setCurrent((value) => Math.min(total - 1, value + 1))}>Berikutnya <ArrowRight size={16} /></button>
+            <button type="button" className="btn-primary" onClick={() => goTo(Math.min(total - 1, current + 1))} disabled={!persist && adventure && feedback === undefined}>Berikutnya <ArrowRight size={16} /></button>
           ) : (
-            <button type="button" className="btn-primary" onClick={submit} disabled={pending}>{pending ? "Memeriksa..." : "Kirim jawaban"} <CheckCircle2 size={16} /></button>
+            <button type="button" className="btn-primary" onClick={submit} disabled={pending || (!persist && adventure && feedback === undefined)}>{pending ? "Memeriksa..." : "Kirim jawaban"} <CheckCircle2 size={16} /></button>
           )}
         </div>
       </section>

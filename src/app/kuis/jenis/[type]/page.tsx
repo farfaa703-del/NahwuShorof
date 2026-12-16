@@ -6,6 +6,7 @@ import { getPublishedLessons } from "@/lib/data";
 import { getLocalQuizBySlug } from "@/lib/curriculum";
 import { createClient } from "@/lib/supabase/server";
 import { repairDatabaseText } from "@/lib/text";
+import { selectModeQuestions } from "@/lib/quiz-session";
 import type { QuizQuestion, QuizQuestionType } from "@/lib/types";
 
 const quizModeInfo: Record<QuizQuestionType, { title: string; description: string }> = {
@@ -48,7 +49,7 @@ export default async function QuizModePage({ params }: { params: Promise<{ type:
     }
   }
 
-  const questions = lessons.flatMap((lesson) => {
+  const questionBank = lessons.flatMap((lesson) => {
     const databaseQuiz = firstQuizByLesson.get(lesson.id);
     const localQuiz = getLocalQuizBySlug(lesson.slug);
     const databaseQuestions = databaseQuiz?.questions ?? [];
@@ -57,6 +58,8 @@ export default async function QuizModePage({ params }: { params: Promise<{ type:
       : localQuiz?.questions ?? databaseQuestions;
     return sourceQuestions.filter((question) => (question.type ?? "multiple_choice") === type);
   });
+
+  const questions = selectModeQuestions(questionBank);
 
   return (
     <section className="container-page max-w-3xl py-10 sm:py-14">
@@ -69,15 +72,15 @@ export default async function QuizModePage({ params }: { params: Promise<{ type:
             <Sparkles size={14} /> Mode kuis pilihan
           </span>
           <h1 className="mt-4 text-3xl font-black">{mode.title}</h1>
-          <p className="mt-2 max-w-xl text-sm leading-7 text-white/80">{mode.description} Soal dikumpulkan dari seluruh materi Nahwu dan Sharaf agar kamu bisa berlatih khusus pada jenis permainan ini.</p>
+          <p className="mt-2 max-w-xl text-sm leading-7 text-white/80">{mode.description} Soal dipilih secara acak dari seluruh materi Nahwu dan Sharaf. Setiap sesi berisi maksimal 20 soal. Mainkan mode petualangan dengan karakter animasi dan koin, atau pilih kuis biasa.</p>
           <div className="mt-5 inline-flex rounded-full bg-[#F59E0B] px-4 py-2 text-sm font-extrabold text-[#172B4D]">
-            {questions.length} soal dari {lessons.length} bab
+            {questions.length} soal per sesi
           </div>
         </div>
       </div>
 
       <div className="mt-7">
-        <QuizForm quizId={`mode-${type}`} questions={questions} persist={false} />
+        <QuizForm key={type} quizId={`mode-${type}`} questions={questions} persist={false} retryQuestionBank={questionBank} />
       </div>
 
       <div className="mt-7 rounded-2xl border border-[#F1DDAE] bg-[#FFFAEC] p-4 text-sm leading-6 text-[#8B641A]">

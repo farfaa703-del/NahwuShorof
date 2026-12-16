@@ -841,3 +841,23 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(13,148,136,.38);
 @media (max-width: 767px) {
   .quiz-hub-orbit { right: -125px; opacity: .42; }
 }
+
+/* Optional quiz adventure: original lightweight SVG runner, no external assets. */
+.qa-world { position: relative; height: clamp(135px, 26vw, 190px); overflow: hidden; border-radius: 18px; isolation: isolate; }
+.qa-landscape { position:absolute; width:100%; height:100%; inset:0; }
+.qa-cloud { animation: qa-cloud-drift 15s ease-in-out infinite alternate; }
+.qa-track { animation: qa-road 2s linear infinite; }
+.qa-world-symbol { position:absolute; left:50%; top:12%; transform:translateX(-50%); color:#173853; font-family:inherit; font-weight:900; font-size:clamp(22px,5vw,40px); opacity:.64; }
+.qa-finish { position:absolute; right:4%; bottom:19%; }
+.qa-player-position { position:absolute; bottom:10%; width:clamp(48px,10vw,70px); transform:translateX(-50%); transition:left .65s cubic-bezier(.2,.75,.25,1); }
+.qa-character { width:100%; display:block; filter:drop-shadow(0 3px 2px #172b4d26); }
+.qa-player { position:relative; transform-origin:50% 85%; }
+.qa-jump { animation:qa-leap .65s ease-out both; }
+.qa-stumble { animation:qa-wobble .5s ease-in-out both; }
+.qa-coin-pop { position:absolute; left:52%; top:0; z-index:1; padding:3px 7px; border-radius:12px; background:#FBBF24; color:#593800; font-weight:900; font-size:13px; animation:qa-coin .8s ease-out both; }
+@keyframes qa-cloud-drift { from { transform:translateX(0); } to { transform:translateX(100px); } }
+@keyframes qa-road { to { stroke-dashoffset:-42; } }
+@keyframes qa-leap { 0%,100% { transform:translateY(0) rotate(0); } 45% { transform:translateY(-34px) rotate(-8deg); } 75% { transform:translateY(-9px) rotate(5deg); } }
+@keyframes qa-wobble { 0%,100% { transform:rotate(0); } 30% { transform:rotate(-12deg); } 65% { transform:rotate(9deg); } }
+@keyframes qa-coin { 0% { transform:translate(-50%,0); opacity:0; } 25% { opacity:1; } 100% { transform:translate(-50%,-43px); opacity:0; } }
+@media (prefers-reduced-motion: reduce) { .qa-cloud,.qa-track,.qa-jump,.qa-stumble,.qa-coin-pop { animation:none !important; } .qa-player-position { transition:none; } .qa-coin-pop { display:none; } }
